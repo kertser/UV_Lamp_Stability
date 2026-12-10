@@ -1,0 +1,5036 @@
+{
+  "schema_version": 1,
+  "analysis_engine_version": "0.1.0",
+  "analysis_date_utc": "2026-12-10T12:07:11.075508+00:00",
+  "source": {
+    "filename": "3.csv",
+    "sha256": "2164610995d74746c18e98703c461d6ded9af960e3b5cb75725c13ecb51b6ce7",
+    "row_count": 2532,
+    "columns": [
+      "Date",
+      "UVT [%]",
+      "Power [%]",
+      "Flow [m3/h]",
+      "Dose [mj/cm2]",
+      "Temperature [C]",
+      "Lamp-Id",
+      "Lamp-Status [%]",
+      "Lamp-Age [Hr]",
+      "Lamp-UVIS [mA]",
+      "Lamp-UVTSA [mA]",
+      "Lamp-UVTA [%]",
+      "Lamp-UVTSB [mA]",
+      "Lamp-UVTB [%]",
+      "Lamp-Current [A]",
+      "Lamp-Voltage [Volt]",
+      "Lamp-kW [kW]",
+      "Lamp-Temperature [C]"
+    ],
+    "column_mapping": {
+      "date": "Date",
+      "lamp_id": "Lamp-Id",
+      "age": "Lamp-Age [Hr]",
+      "power_setpoint": "Power [%]",
+      "uvis": "Lamp-UVIS [mA]",
+      "uvtsa": "Lamp-UVTSA [mA]",
+      "uvtsb": "Lamp-UVTSB [mA]",
+      "kw": "Lamp-kW [kW]",
+      "current": "Lamp-Current [A]",
+      "voltage": "Lamp-Voltage [Volt]",
+      "lamp_status": "Lamp-Status [%]",
+      "housing_temperature": "Lamp-Temperature [C]"
+    },
+    "duplicate_lamp_timestamps": 0,
+    "skipped_rows": 0
+  },
+  "metadata": {
+    "batch_id": "Not provided",
+    "manufacturer": "Not provided",
+    "lamp_model": "Not provided",
+    "physical_age_known": false,
+    "initial_physical_age_hours": null,
+    "rated_power_kw": null,
+    "calibration_verified": false,
+    "assessment_start_hours": {}
+  },
+  "settings": {
+    "nominal_burn_in_hours": 100.0,
+    "service_lifetime_hours": 4000.0,
+    "minimum_retention": 0.8,
+    "sensor_zero_ma": 4.0,
+    "sensor_min_ma": 4.0,
+    "sensor_max_ma": 20.0,
+    "sensor_warning_ma": 18.0,
+    "full_power_tolerance": 0.03,
+    "maximum_integrated_gap_minutes": 20.0,
+    "stabilization_window_hours": 48.0,
+    "stabilization_confirmation_hours": 24.0,
+    "stabilization_max_loss_rate_percent_per_100h": 2.0,
+    "stabilization_max_residual_transient_percent": 1.0
+  },
+  "summary": {
+    "lamp_count": 2,
+    "overall_screening": "HOLD / EXTEND TEST",
+    "lifetime_statement": "Burn-in screening and short-test trends do not demonstrate 4,000-hour optical lifetime or MTBF.",
+    "reliability": {
+      "stabilized_lamps": 0,
+      "lamps": 2,
+      "optical_life_l80_median_hours": null,
+      "optical_life_l80_min_lower95_hours": null,
+      "statistical_mtbf": {
+        "lamp_hours": 210.0,
+        "observed_failures": 0,
+        "lower_bounds": [
+          {
+            "confidence": 0.6,
+            "mtbf_lower_bound_hours": 229.0
+          },
+          {
+            "confidence": 0.9,
+            "mtbf_lower_bound_hours": 91.0
+          }
+        ]
+      },
+      "statement": "Optical life (L80) is the internal MTBF surrogate: a conditional extrapolation of the stabilized loss rate. Statistical MTBF needs failure data; burn-in hours give only a zero-failure lower bound."
+    }
+  },
+  "global_issues": [],
+  "lamps": [
+    {
+      "lamp_id": "1",
+      "rows": 1266,
+      "recorded_start": "2026-11-26 00:04:00",
+      "recorded_end": "2026-11-30 09:44:00",
+      "recorded_elapsed_hours": 105.67,
+      "reconstructed_operating_hours": 105.04,
+      "full_power_hours": 105.04,
+      "physical_age": "UNKNOWN",
+      "physical_age_at_first_record_hours": null,
+      "recorded_age_range_hours": [
+        9.0,
+        114.0
+      ],
+      "age_counter_resets": 0,
+      "inferred_nominal_power_kw": 3.04,
+      "nominal_power_source": "dominant positive measured kW regime; provisional",
+      "electrical": {
+        "power_kw_median": 3.04,
+        "power_kw_mad": 0.02,
+        "robust_power_variability_percent": 0.975,
+        "current_a_median": 9.96,
+        "voltage_v_median": 306.31,
+        "full_power_fraction": 1.0,
+        "stability": "STABLE"
+      },
+      "optical": {
+        "uvis_status": "RELIABLE",
+        "burn_in_behavior": "DECAYING BURN-IN TRANSIENT",
+        "uvis_raw_ma_median": 15.4,
+        "uvis_corrected_signal_median_ma": 11.4,
+        "uvis_valid_readings": 1260,
+        "uvis_excluded_out_of_range": 6,
+        "uvis_resolution_ma": 0.1,
+        "uvts_informative_readings": 0,
+        "uvts_channel": "UVTS-A",
+        "uvts_raw_ma_median": 3.9,
+        "recorded_interval_uv_change_percent": -4.464,
+        "robust_trend_percent_per_hour": -0.26625,
+        "recent_trend_percent_per_hour": -0.19242,
+        "recent_window_hours": 48.0,
+        "dither_sd_ma": 0.0537
+      },
+      "stabilization": {
+        "status": "NOT STABILIZED",
+        "reasons": [
+          "Still degrading: 19.24 %/100 h loss over 57–104 h (48 h) (95% CI 16.09 to 22.39) — 9.6× the 2 %/100 h stabilization criterion.",
+          "The whole-segment trend model (-12.36 %/100 h now) does not reproduce the measured rate; model-based projections are withheld.",
+          "No significant deceleration of the loss rate; degradation is persisting."
+        ],
+        "criteria": {
+          "window_hours": 48.0,
+          "confirmation_hours": 24.0,
+          "max_loss_rate_percent_per_100h": 2.0,
+          "max_residual_transient_percent": 1.0,
+          "lifetime_rate_percent_per_100h": 0.5579
+        },
+        "current_rate_percent_per_100h": -19.242,
+        "current_rate_ci95_percent_per_100h": [
+          -22.39,
+          -16.094
+        ],
+        "current_rate_quantization_limited": false,
+        "rate_vs_lifetime_limit": 34.49,
+        "hours_to_further_20pct_loss_at_current_rate": 116.0,
+        "decelerating": null,
+        "estimated_onset_hours": null,
+        "assessment_window": {
+          "source": "automatic",
+          "start_hours": 56.5,
+          "end_hours": 104.5,
+          "hours": 48.0,
+          "requested_start_hours": null
+        },
+        "latest_window_rate_percent_per_100h": -19.242,
+        "latest_window_rate_ci95_percent_per_100h": [
+          -22.39,
+          -16.094
+        ],
+        "compliant_hours": 0.0,
+        "confirmation_time_hours": null,
+        "assessed_segment_hours": [
+          14.75,
+          104.5
+        ],
+        "projected_stabilization_hours": null,
+        "projected_stabilization_interval_hours": null,
+        "additional_test_hours": null,
+        "projected_further_loss_percent": null,
+        "model": {
+          "kind": "transient",
+          "label": "Burn-in transient decaying to a plateau",
+          "tau_hours": 44.9,
+          "tau_identifiable": true,
+          "consistent_with_recent_window": false,
+          "rmse_percent": 1.352,
+          "current_rate_percent_per_100h": -12.359,
+          "aging_rate_percent_per_100h": 0.0,
+          "aging_rate_ci90_percent_per_100h": [
+            0.0,
+            0.0
+          ],
+          "remaining_transient_percent": 5.553,
+          "aicc": {
+            "constant": -466.25,
+            "linear": -680.97,
+            "transient": -774.81,
+            "transient_aging": -776.54
+          },
+          "bootstrap_samples": 120,
+          "bootstrap_never_stabilizes_fraction": 0.0
+        },
+        "nominal_100h_assessment": "INDETERMINATE: initial physical age is unknown",
+        "method": "Hourly medians of informative full-power UVIS; OLS log-rate with autocorrelation- and quantization-aware 95% interval over the stable-regime window (longest trailing window ≥ 48 h whose halves show the same rate, or the operator-selected window). Stabilized when the loss rate is within ±2 %/100 h, its 95% interval is not entirely beyond the limit and is resolvable (half-width ≤ 4 %/100 h), the latest 48 h agree, any fitted residual transient is ≤ 1 %, and the regime has lasted ≥ 72 h. AICc-selected trend models with block bootstrap are used for projections of not-yet-stabilized lamps."
+      },
+      "lifetime": {
+        "status": "NOT ESTIMABLE",
+        "reason": "A forecast requires a STABILIZED verdict, known physical age, verified UVIS calibration, and at least 48 h of informative post-burn-in observations.",
+        "post_burn_in_observation_hours": 5.0,
+        "degradation_rate_per_hour": null,
+        "minimum_detectable_rate_per_hour": 0.00186916,
+        "maximum_rate_for_80_percent_at_4000h": 5.5786e-05,
+        "retention_at_4000h": null,
+        "l80_service_hours": null,
+        "confidence": "NOT ESTIMABLE"
+      },
+      "reliability": {
+        "optical_life": {
+          "definition": "Operating hours until UV output falls to 80% of the stabilized level (L80).",
+          "basis": "current loss rate of a lamp that is NOT yet stabilized (pessimistic, informative only)",
+          "l80_hours": 116.0,
+          "l80_lower95_hours": 100.0,
+          "l80_upper95_hours": 139.0,
+          "l80_display": "≈116 h (95% range 100–139 h)",
+          "meets_service_lifetime": "NO",
+          "retention": [
+            {
+              "hours": 500,
+              "expected_percent": 38.2,
+              "lower95_percent": 32.6
+            },
+            {
+              "hours": 1000,
+              "expected_percent": 14.6,
+              "lower95_percent": 10.7
+            },
+            {
+              "hours": 2000,
+              "expected_percent": 2.1,
+              "lower95_percent": 1.1
+            },
+            {
+              "hours": 4000,
+              "expected_percent": 0.0,
+              "lower95_percent": 0.0
+            }
+          ],
+          "total_physical_hours_at_l80": null,
+          "confidence": "INFORMATIVE ONLY",
+          "caveats": [
+            "Extrapolates a short-window rate far beyond the record; long-term aging is usually slower after burn-in but not demonstrated.",
+            "UVIS calibration drift, sleeve fouling and sensor aging are indistinguishable from lamp aging in this signal.",
+            "UVIS calibration is not verified."
+          ],
+          "loss_rate_percent_per_100h": 19.242,
+          "loss_rate_ci95_percent_per_100h": [
+            16.094,
+            22.39
+          ]
+        },
+        "statistical_mtbf": {
+          "definition": "Mean time between catastrophic lamp failures (exponential model, time-terminated test).",
+          "observed_failures": 0,
+          "test_hours": 105.04,
+          "lower_bounds": [
+            {
+              "confidence": 0.6,
+              "mtbf_lower_bound_hours": 115.0
+            },
+            {
+              "confidence": 0.9,
+              "mtbf_lower_bound_hours": 46.0
+            }
+          ],
+          "note": "Zero failures in a short burn-in demonstrate only a weak lower bound; MTBF must come from field/fleet data."
+        }
+      },
+      "qa_screening": "HOLD / EXTEND TEST",
+      "assessment": {
+        "data_quality": "ACCEPTABLE WITH WARNINGS",
+        "electrical_stability": "STABLE",
+        "optical_measurement_reliability": "RELIABLE",
+        "stabilization": "NOT STABILIZED",
+        "lifetime_projection": "NOT ESTIMABLE"
+      },
+      "events": [
+        {
+          "at": "2026-11-26 14:44:00",
+          "event": "LAMP SHUTDOWN",
+          "confidence": "inferred from individual electrical readings"
+        },
+        {
+          "at": "2026-11-26 15:14:00",
+          "event": "LAMP START",
+          "confidence": "inferred from individual electrical readings"
+        },
+        {
+          "at": "2026-11-26 15:14:00",
+          "event": "UNEXPLAINED OPTICAL DISCONTINUITY",
+          "relative_change_percent": 20.95,
+          "electrical_power_change_percent": 0.49,
+          "interpretation": "UVIS step is not uniquely attributable; calibration, optical path, local emission, or lamp behavior may contribute.",
+          "status": "hypothesis; operator review required"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "message": "6 UVIS readings fall outside the configured nominal 4–20 mA range and were excluded from quantitative trend analysis."
+        },
+        {
+          "severity": "warning",
+          "message": "Persistent UVIS discontinuity of +20.9% at 2026-11-26 15:14:00; cause is not identifiable from UVIS alone."
+        },
+        {
+          "severity": "warning",
+          "message": "Initial physical lamp age is unknown; elapsed test time is not treated as physical age."
+        },
+        {
+          "severity": "info",
+          "message": "Recorded Lamp-Age spans 9–114 h, but is not used as the reconstructed time coordinate."
+        }
+      ],
+      "recommendations": [
+        "Do not release. UVIS is still falling at 19.24 %/100 h (10× the 2 %/100 h criterion); if sustained, a further 20% loss would occur within ≈116 operating hours.",
+        "Review the lamp, power supply settings, quartz sleeve / optical path fouling and UVIS sensor before continuing burn-in.",
+        "UVIS is recorded at 0.1 mA steps (≈0.9% of signal); finer logging resolution would allow earlier, tighter stabilization decisions.",
+        "Record the lamp's physical age (operating hours before this log) to anchor the nominal 100 h burn-in and lifetime projections.",
+        "Verify UVIS sensor calibration (zero and span) before using absolute values or service-life projections.",
+        "Inspect the unexplained optical discontinuities (sensor/window cleaning, re-mounting, power events) and annotate them in the log."
+      ],
+      "series": {
+        "optical": [
+          {
+            "t": 0.46,
+            "rel": 1.0,
+            "lo": 1.0,
+            "hi": 1.00893,
+            "ma": 15.2,
+            "seg": 0
+          },
+          {
+            "t": 1.5,
+            "rel": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "ma": 15.2,
+            "seg": 0
+          },
+          {
+            "t": 2.5,
+            "rel": 0.99107,
+            "lo": 0.99107,
+            "hi": 1.0,
+            "ma": 15.1,
+            "seg": 0
+          },
+          {
+            "t": 3.46,
+            "rel": 0.99107,
+            "lo": 0.98214,
+            "hi": 0.99107,
+            "ma": 15.1,
+            "seg": 0
+          },
+          {
+            "t": 4.5,
+            "rel": 0.98214,
+            "lo": 0.98214,
+            "hi": 0.99107,
+            "ma": 15.0,
+            "seg": 0
+          },
+          {
+            "t": 5.54,
+            "rel": 0.97321,
+            "lo": 0.97321,
+            "hi": 0.98214,
+            "ma": 14.9,
+            "seg": 0
+          },
+          {
+            "t": 6.54,
+            "rel": 0.97321,
+            "lo": 0.96429,
+            "hi": 0.97321,
+            "ma": 14.9,
+            "seg": 0
+          },
+          {
+            "t": 7.54,
+            "rel": 0.96429,
+            "lo": 0.96429,
+            "hi": 0.96429,
+            "ma": 14.8,
+            "seg": 0
+          },
+          {
+            "t": 8.54,
+            "rel": 0.96429,
+            "lo": 0.96429,
+            "hi": 0.96429,
+            "ma": 14.8,
+            "seg": 0
+          },
+          {
+            "t": 9.5,
+            "rel": 0.96429,
+            "lo": 0.95536,
+            "hi": 0.96429,
+            "ma": 14.8,
+            "seg": 0
+          },
+          {
+            "t": 10.46,
+            "rel": 0.95536,
+            "lo": 0.95536,
+            "hi": 0.95536,
+            "ma": 14.7,
+            "seg": 0
+          },
+          {
+            "t": 11.46,
+            "rel": 0.95536,
+            "lo": 0.94643,
+            "hi": 0.95536,
+            "ma": 14.7,
+            "seg": 0
+          },
+          {
+            "t": 12.46,
+            "rel": 0.94643,
+            "lo": 0.94643,
+            "hi": 0.94643,
+            "ma": 14.6,
+            "seg": 0
+          },
+          {
+            "t": 13.46,
+            "rel": 0.94643,
+            "lo": 0.94643,
+            "hi": 0.94643,
+            "ma": 14.6,
+            "seg": 0
+          },
+          {
+            "t": 14.17,
+            "rel": 0.9375,
+            "lo": 0.9375,
+            "hi": 0.9375,
+            "ma": 14.5,
+            "seg": 0
+          },
+          {
+            "t": 14.75,
+            "rel": 1.13393,
+            "lo": 0.92857,
+            "hi": 1.3125,
+            "ma": 16.7,
+            "seg": 1
+          },
+          {
+            "t": 15.5,
+            "rel": 1.30357,
+            "lo": 1.29464,
+            "hi": 1.30357,
+            "ma": 18.6,
+            "seg": 1
+          },
+          {
+            "t": 16.5,
+            "rel": 1.29464,
+            "lo": 1.28571,
+            "hi": 1.29464,
+            "ma": 18.5,
+            "seg": 1
+          },
+          {
+            "t": 17.5,
+            "rel": 1.28571,
+            "lo": 1.27679,
+            "hi": 1.28571,
+            "ma": 18.4,
+            "seg": 1
+          },
+          {
+            "t": 18.5,
+            "rel": 1.27232,
+            "lo": 1.26786,
+            "hi": 1.27679,
+            "ma": 18.25,
+            "seg": 1
+          },
+          {
+            "t": 19.5,
+            "rel": 1.26339,
+            "lo": 1.25893,
+            "hi": 1.26786,
+            "ma": 18.15,
+            "seg": 1
+          },
+          {
+            "t": 20.5,
+            "rel": 1.25446,
+            "lo": 1.25,
+            "hi": 1.25893,
+            "ma": 18.05,
+            "seg": 1
+          },
+          {
+            "t": 21.5,
+            "rel": 1.25,
+            "lo": 1.24107,
+            "hi": 1.25,
+            "ma": 18.0,
+            "seg": 1
+          },
+          {
+            "t": 22.5,
+            "rel": 1.24107,
+            "lo": 1.23214,
+            "hi": 1.24107,
+            "ma": 17.9,
+            "seg": 1
+          },
+          {
+            "t": 23.5,
+            "rel": 1.23214,
+            "lo": 1.22321,
+            "hi": 1.23214,
+            "ma": 17.8,
+            "seg": 1
+          },
+          {
+            "t": 24.5,
+            "rel": 1.22321,
+            "lo": 1.21429,
+            "hi": 1.22321,
+            "ma": 17.7,
+            "seg": 1
+          },
+          {
+            "t": 25.5,
+            "rel": 1.21429,
+            "lo": 1.20536,
+            "hi": 1.21429,
+            "ma": 17.6,
+            "seg": 1
+          },
+          {
+            "t": 26.5,
+            "rel": 1.20536,
+            "lo": 1.19643,
+            "hi": 1.20536,
+            "ma": 17.5,
+            "seg": 1
+          },
+          {
+            "t": 27.5,
+            "rel": 1.20089,
+            "lo": 1.19643,
+            "hi": 1.20536,
+            "ma": 17.45,
+            "seg": 1
+          },
+          {
+            "t": 28.5,
+            "rel": 1.19643,
+            "lo": 1.1875,
+            "hi": 1.19643,
+            "ma": 17.4,
+            "seg": 1
+          },
+          {
+            "t": 29.5,
+            "rel": 1.1875,
+            "lo": 1.17857,
+            "hi": 1.1875,
+            "ma": 17.3,
+            "seg": 1
+          },
+          {
+            "t": 30.5,
+            "rel": 1.17857,
+            "lo": 1.16964,
+            "hi": 1.1875,
+            "ma": 17.2,
+            "seg": 1
+          },
+          {
+            "t": 31.5,
+            "rel": 1.16964,
+            "lo": 1.16071,
+            "hi": 1.17857,
+            "ma": 17.1,
+            "seg": 1
+          },
+          {
+            "t": 32.5,
+            "rel": 1.16071,
+            "lo": 1.16071,
+            "hi": 1.16964,
+            "ma": 17.0,
+            "seg": 1
+          },
+          {
+            "t": 33.5,
+            "rel": 1.16071,
+            "lo": 1.16071,
+            "hi": 1.16071,
+            "ma": 17.0,
+            "seg": 1
+          },
+          {
+            "t": 34.5,
+            "rel": 1.15179,
+            "lo": 1.15179,
+            "hi": 1.16071,
+            "ma": 16.9,
+            "seg": 1
+          },
+          {
+            "t": 35.5,
+            "rel": 1.14286,
+            "lo": 1.14286,
+            "hi": 1.15179,
+            "ma": 16.8,
+            "seg": 1
+          },
+          {
+            "t": 36.5,
+            "rel": 1.14286,
+            "lo": 1.13393,
+            "hi": 1.14286,
+            "ma": 16.8,
+            "seg": 1
+          },
+          {
+            "t": 37.5,
+            "rel": 1.13393,
+            "lo": 1.13393,
+            "hi": 1.14286,
+            "ma": 16.7,
+            "seg": 1
+          },
+          {
+            "t": 38.5,
+            "rel": 1.125,
+            "lo": 1.125,
+            "hi": 1.13393,
+            "ma": 16.6,
+            "seg": 1
+          },
+          {
+            "t": 39.5,
+            "rel": 1.125,
+            "lo": 1.11607,
+            "hi": 1.125,
+            "ma": 16.6,
+            "seg": 1
+          },
+          {
+            "t": 40.5,
+            "rel": 1.11607,
+            "lo": 1.11607,
+            "hi": 1.125,
+            "ma": 16.5,
+            "seg": 1
+          },
+          {
+            "t": 41.5,
+            "rel": 1.11607,
+            "lo": 1.10714,
+            "hi": 1.11607,
+            "ma": 16.5,
+            "seg": 1
+          },
+          {
+            "t": 42.5,
+            "rel": 1.11607,
+            "lo": 1.10714,
+            "hi": 1.11607,
+            "ma": 16.5,
+            "seg": 1
+          },
+          {
+            "t": 43.5,
+            "rel": 1.09821,
+            "lo": 1.09821,
+            "hi": 1.10714,
+            "ma": 16.3,
+            "seg": 1
+          },
+          {
+            "t": 44.5,
+            "rel": 1.09821,
+            "lo": 1.08929,
+            "hi": 1.09821,
+            "ma": 16.3,
+            "seg": 1
+          },
+          {
+            "t": 45.5,
+            "rel": 1.08929,
+            "lo": 1.08929,
+            "hi": 1.09821,
+            "ma": 16.2,
+            "seg": 1
+          },
+          {
+            "t": 46.5,
+            "rel": 1.08929,
+            "lo": 1.08929,
+            "hi": 1.08929,
+            "ma": 16.2,
+            "seg": 1
+          },
+          {
+            "t": 47.5,
+            "rel": 1.08929,
+            "lo": 1.08036,
+            "hi": 1.08929,
+            "ma": 16.2,
+            "seg": 1
+          },
+          {
+            "t": 48.5,
+            "rel": 1.08036,
+            "lo": 1.08036,
+            "hi": 1.08929,
+            "ma": 16.1,
+            "seg": 1
+          },
+          {
+            "t": 49.5,
+            "rel": 1.08036,
+            "lo": 1.07143,
+            "hi": 1.08036,
+            "ma": 16.1,
+            "seg": 1
+          },
+          {
+            "t": 50.5,
+            "rel": 1.07143,
+            "lo": 1.07143,
+            "hi": 1.08036,
+            "ma": 16.0,
+            "seg": 1
+          },
+          {
+            "t": 51.5,
+            "rel": 1.07143,
+            "lo": 1.0625,
+            "hi": 1.07143,
+            "ma": 16.0,
+            "seg": 1
+          },
+          {
+            "t": 52.5,
+            "rel": 1.0625,
+            "lo": 1.0625,
+            "hi": 1.07143,
+            "ma": 15.9,
+            "seg": 1
+          },
+          {
+            "t": 53.5,
+            "rel": 1.0625,
+            "lo": 1.05357,
+            "hi": 1.0625,
+            "ma": 15.9,
+            "seg": 1
+          },
+          {
+            "t": 54.5,
+            "rel": 1.0625,
+            "lo": 1.05357,
+            "hi": 1.0625,
+            "ma": 15.9,
+            "seg": 1
+          },
+          {
+            "t": 55.5,
+            "rel": 1.05357,
+            "lo": 1.05357,
+            "hi": 1.0625,
+            "ma": 15.8,
+            "seg": 1
+          },
+          {
+            "t": 56.5,
+            "rel": 1.05357,
+            "lo": 1.04464,
+            "hi": 1.05357,
+            "ma": 15.8,
+            "seg": 1
+          },
+          {
+            "t": 57.5,
+            "rel": 1.05357,
+            "lo": 1.04464,
+            "hi": 1.05357,
+            "ma": 15.8,
+            "seg": 1
+          },
+          {
+            "t": 58.5,
+            "rel": 1.04464,
+            "lo": 1.03571,
+            "hi": 1.04464,
+            "ma": 15.7,
+            "seg": 1
+          },
+          {
+            "t": 59.5,
+            "rel": 1.03571,
+            "lo": 1.03571,
+            "hi": 1.04464,
+            "ma": 15.6,
+            "seg": 1
+          },
+          {
+            "t": 60.5,
+            "rel": 1.03571,
+            "lo": 1.02679,
+            "hi": 1.04464,
+            "ma": 15.6,
+            "seg": 1
+          },
+          {
+            "t": 61.5,
+            "rel": 1.03571,
+            "lo": 1.02679,
+            "hi": 1.03571,
+            "ma": 15.6,
+            "seg": 1
+          },
+          {
+            "t": 62.5,
+            "rel": 1.02679,
+            "lo": 1.02679,
+            "hi": 1.03571,
+            "ma": 15.5,
+            "seg": 1
+          },
+          {
+            "t": 63.5,
+            "rel": 1.02679,
+            "lo": 1.01786,
+            "hi": 1.03571,
+            "ma": 15.5,
+            "seg": 1
+          },
+          {
+            "t": 64.5,
+            "rel": 1.02679,
+            "lo": 1.01786,
+            "hi": 1.02679,
+            "ma": 15.5,
+            "seg": 1
+          },
+          {
+            "t": 65.5,
+            "rel": 1.02679,
+            "lo": 1.01786,
+            "hi": 1.02679,
+            "ma": 15.5,
+            "seg": 1
+          },
+          {
+            "t": 66.5,
+            "rel": 1.01786,
+            "lo": 1.01786,
+            "hi": 1.02679,
+            "ma": 15.4,
+            "seg": 1
+          },
+          {
+            "t": 67.5,
+            "rel": 1.01786,
+            "lo": 1.00893,
+            "hi": 1.01786,
+            "ma": 15.4,
+            "seg": 1
+          },
+          {
+            "t": 68.5,
+            "rel": 1.01339,
+            "lo": 1.00893,
+            "hi": 1.01786,
+            "ma": 15.35,
+            "seg": 1
+          },
+          {
+            "t": 69.5,
+            "rel": 1.00893,
+            "lo": 1.00893,
+            "hi": 1.01786,
+            "ma": 15.3,
+            "seg": 1
+          },
+          {
+            "t": 70.5,
+            "rel": 1.00893,
+            "lo": 1.0,
+            "hi": 1.00893,
+            "ma": 15.3,
+            "seg": 1
+          },
+          {
+            "t": 71.5,
+            "rel": 1.0,
+            "lo": 1.0,
+            "hi": 1.00893,
+            "ma": 15.2,
+            "seg": 1
+          },
+          {
+            "t": 72.5,
+            "rel": 1.00446,
+            "lo": 1.0,
+            "hi": 1.00893,
+            "ma": 15.25,
+            "seg": 1
+          },
+          {
+            "t": 73.5,
+            "rel": 1.0,
+            "lo": 1.0,
+            "hi": 1.00893,
+            "ma": 15.2,
+            "seg": 1
+          },
+          {
+            "t": 74.5,
+            "rel": 1.0,
+            "lo": 0.99107,
+            "hi": 1.0,
+            "ma": 15.2,
+            "seg": 1
+          },
+          {
+            "t": 75.5,
+            "rel": 1.0,
+            "lo": 0.99107,
+            "hi": 1.0,
+            "ma": 15.2,
+            "seg": 1
+          },
+          {
+            "t": 76.5,
+            "rel": 0.99107,
+            "lo": 0.99107,
+            "hi": 1.0,
+            "ma": 15.1,
+            "seg": 1
+          },
+          {
+            "t": 77.5,
+            "rel": 0.99107,
+            "lo": 0.99107,
+            "hi": 1.0,
+            "ma": 15.1,
+            "seg": 1
+          },
+          {
+            "t": 78.5,
+            "rel": 0.99107,
+            "lo": 0.98214,
+            "hi": 0.99107,
+            "ma": 15.1,
+            "seg": 1
+          },
+          {
+            "t": 79.5,
+            "rel": 0.99107,
+            "lo": 0.98214,
+            "hi": 0.99107,
+            "ma": 15.1,
+            "seg": 1
+          },
+          {
+            "t": 80.5,
+            "rel": 0.99107,
+            "lo": 0.98214,
+            "hi": 0.99107,
+            "ma": 15.1,
+            "seg": 1
+          },
+          {
+            "t": 81.5,
+            "rel": 0.98214,
+            "lo": 0.98214,
+            "hi": 0.99107,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 82.5,
+            "rel": 0.98214,
+            "lo": 0.98214,
+            "hi": 0.99107,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 83.5,
+            "rel": 0.98661,
+            "lo": 0.98214,
+            "hi": 0.99107,
+            "ma": 15.05,
+            "seg": 1
+          },
+          {
+            "t": 84.5,
+            "rel": 0.98214,
+            "lo": 0.98214,
+            "hi": 0.99107,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 85.5,
+            "rel": 0.98214,
+            "lo": 0.97321,
+            "hi": 0.98214,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 86.5,
+            "rel": 0.98214,
+            "lo": 0.97321,
+            "hi": 0.98214,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 87.5,
+            "rel": 0.97321,
+            "lo": 0.97321,
+            "hi": 0.98214,
+            "ma": 14.9,
+            "seg": 1
+          },
+          {
+            "t": 88.5,
+            "rel": 0.97321,
+            "lo": 0.97321,
+            "hi": 0.97321,
+            "ma": 14.9,
+            "seg": 1
+          },
+          {
+            "t": 89.5,
+            "rel": 0.97321,
+            "lo": 0.96429,
+            "hi": 0.97321,
+            "ma": 14.9,
+            "seg": 1
+          },
+          {
+            "t": 90.5,
+            "rel": 0.97321,
+            "lo": 0.96429,
+            "hi": 0.97321,
+            "ma": 14.9,
+            "seg": 1
+          },
+          {
+            "t": 91.5,
+            "rel": 0.97321,
+            "lo": 0.97321,
+            "hi": 0.97321,
+            "ma": 14.9,
+            "seg": 1
+          },
+          {
+            "t": 92.5,
+            "rel": 0.97321,
+            "lo": 0.96429,
+            "hi": 0.97321,
+            "ma": 14.9,
+            "seg": 1
+          },
+          {
+            "t": 93.5,
+            "rel": 0.96429,
+            "lo": 0.96429,
+            "hi": 0.97321,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 94.5,
+            "rel": 0.96429,
+            "lo": 0.96429,
+            "hi": 0.97321,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 95.5,
+            "rel": 0.96429,
+            "lo": 0.96429,
+            "hi": 0.96429,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 96.5,
+            "rel": 0.96429,
+            "lo": 0.96429,
+            "hi": 0.96429,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 97.5,
+            "rel": 0.96429,
+            "lo": 0.95536,
+            "hi": 0.96429,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 98.5,
+            "rel": 0.96429,
+            "lo": 0.96429,
+            "hi": 0.97321,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 99.5,
+            "rel": 0.96429,
+            "lo": 0.95536,
+            "hi": 0.96429,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 100.5,
+            "rel": 0.96429,
+            "lo": 0.95536,
+            "hi": 0.96429,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 101.5,
+            "rel": 0.95536,
+            "lo": 0.95536,
+            "hi": 0.96429,
+            "ma": 14.7,
+            "seg": 1
+          },
+          {
+            "t": 102.5,
+            "rel": 0.95536,
+            "lo": 0.95536,
+            "hi": 0.96429,
+            "ma": 14.7,
+            "seg": 1
+          },
+          {
+            "t": 103.5,
+            "rel": 0.95536,
+            "lo": 0.95536,
+            "hi": 0.95536,
+            "ma": 14.7,
+            "seg": 1
+          },
+          {
+            "t": 104.5,
+            "rel": 0.95536,
+            "lo": 0.95536,
+            "hi": 0.96429,
+            "ma": 14.7,
+            "seg": 1
+          }
+        ],
+        "electrical": [
+          {
+            "t": 0.5,
+            "kw": 3.06,
+            "a": 10.06,
+            "v": 304.4,
+            "uvts": 3.9,
+            "uvis": 15.2
+          },
+          {
+            "t": 1.5,
+            "kw": 3.05,
+            "a": 10.05,
+            "v": 304.2,
+            "uvts": 3.9,
+            "uvis": 15.2
+          },
+          {
+            "t": 2.5,
+            "kw": 3.07,
+            "a": 10.07,
+            "v": 304.9,
+            "uvts": 3.9,
+            "uvis": 15.1
+          },
+          {
+            "t": 3.5,
+            "kw": 3.06,
+            "a": 10.07,
+            "v": 305.2,
+            "uvts": 3.9,
+            "uvis": 15.1
+          },
+          {
+            "t": 4.5,
+            "kw": 3.06,
+            "a": 10.05,
+            "v": 304.8,
+            "uvts": 3.9,
+            "uvis": 15.0
+          },
+          {
+            "t": 5.5,
+            "kw": 3.05,
+            "a": 10.04,
+            "v": 304.8,
+            "uvts": 3.9,
+            "uvis": 14.9
+          },
+          {
+            "t": 6.5,
+            "kw": 3.06,
+            "a": 10.015,
+            "v": 305.3,
+            "uvts": 3.9,
+            "uvis": 14.9
+          },
+          {
+            "t": 7.5,
+            "kw": 3.05,
+            "a": 9.985,
+            "v": 305.6,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 8.5,
+            "kw": 3.06,
+            "a": 10.05,
+            "v": 305.8,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 9.5,
+            "kw": 3.07,
+            "a": 10.05,
+            "v": 305.7,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 10.5,
+            "kw": 3.065,
+            "a": 10.045,
+            "v": 305.5,
+            "uvts": 3.9,
+            "uvis": 14.7
+          },
+          {
+            "t": 11.5,
+            "kw": 3.05,
+            "a": 9.975,
+            "v": 306.1,
+            "uvts": 3.9,
+            "uvis": 14.7
+          },
+          {
+            "t": 12.5,
+            "kw": 3.055,
+            "a": 10.015,
+            "v": 305.7,
+            "uvts": 3.9,
+            "uvis": 14.6
+          },
+          {
+            "t": 13.5,
+            "kw": 3.06,
+            "a": 10.035,
+            "v": 304.8,
+            "uvts": 3.9,
+            "uvis": 14.6
+          },
+          {
+            "t": 14.5,
+            "kw": 3.06,
+            "a": 10.05,
+            "v": 306.1,
+            "uvts": 3.9,
+            "uvis": 14.5
+          },
+          {
+            "t": 15.5,
+            "kw": 3.065,
+            "a": 10.03,
+            "v": 306.0,
+            "uvts": 3.9,
+            "uvis": 18.6
+          },
+          {
+            "t": 16.5,
+            "kw": 3.07,
+            "a": 10.05,
+            "v": 306.1,
+            "uvts": 3.9,
+            "uvis": 18.5
+          },
+          {
+            "t": 17.5,
+            "kw": 3.06,
+            "a": 10.01,
+            "v": 306.1,
+            "uvts": 3.9,
+            "uvis": 18.4
+          },
+          {
+            "t": 18.5,
+            "kw": 3.06,
+            "a": 10.015,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 18.25
+          },
+          {
+            "t": 19.5,
+            "kw": 3.07,
+            "a": 10.07,
+            "v": 306.0,
+            "uvts": 3.9,
+            "uvis": 18.15
+          },
+          {
+            "t": 20.5,
+            "kw": 3.065,
+            "a": 10.01,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 18.05
+          },
+          {
+            "t": 21.5,
+            "kw": 3.055,
+            "a": 10.0,
+            "v": 306.1,
+            "uvts": 3.9,
+            "uvis": 18.0
+          },
+          {
+            "t": 22.5,
+            "kw": 3.07,
+            "a": 10.045,
+            "v": 306.2,
+            "uvts": 3.9,
+            "uvis": 17.9
+          },
+          {
+            "t": 23.5,
+            "kw": 3.06,
+            "a": 10.045,
+            "v": 306.2,
+            "uvts": 3.9,
+            "uvis": 17.8
+          },
+          {
+            "t": 24.5,
+            "kw": 3.06,
+            "a": 10.025,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 17.7
+          },
+          {
+            "t": 25.5,
+            "kw": 3.07,
+            "a": 10.035,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 17.6
+          },
+          {
+            "t": 26.5,
+            "kw": 3.06,
+            "a": 10.005,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 17.5
+          },
+          {
+            "t": 27.5,
+            "kw": 3.06,
+            "a": 10.02,
+            "v": 306.2,
+            "uvts": 3.9,
+            "uvis": 17.45
+          },
+          {
+            "t": 28.5,
+            "kw": 3.05,
+            "a": 9.99,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 17.4
+          },
+          {
+            "t": 29.5,
+            "kw": 3.055,
+            "a": 9.99,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 17.3
+          },
+          {
+            "t": 30.5,
+            "kw": 3.05,
+            "a": 9.975,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 17.2
+          },
+          {
+            "t": 31.5,
+            "kw": 3.06,
+            "a": 10.03,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 17.1
+          },
+          {
+            "t": 32.5,
+            "kw": 3.05,
+            "a": 9.985,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 17.0
+          },
+          {
+            "t": 33.5,
+            "kw": 3.06,
+            "a": 10.03,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 17.0
+          },
+          {
+            "t": 34.5,
+            "kw": 3.06,
+            "a": 10.02,
+            "v": 305.9,
+            "uvts": 3.9,
+            "uvis": 16.9
+          },
+          {
+            "t": 35.5,
+            "kw": 3.06,
+            "a": 10.005,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 16.8
+          },
+          {
+            "t": 36.5,
+            "kw": 3.055,
+            "a": 9.99,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 16.8
+          },
+          {
+            "t": 37.5,
+            "kw": 3.05,
+            "a": 9.975,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 16.7
+          },
+          {
+            "t": 38.5,
+            "kw": 3.045,
+            "a": 9.955,
+            "v": 306.1,
+            "uvts": 3.9,
+            "uvis": 16.6
+          },
+          {
+            "t": 39.5,
+            "kw": 3.055,
+            "a": 9.995,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 16.6
+          },
+          {
+            "t": 40.5,
+            "kw": 3.055,
+            "a": 9.985,
+            "v": 306.2,
+            "uvts": 3.9,
+            "uvis": 16.5
+          },
+          {
+            "t": 41.5,
+            "kw": 3.05,
+            "a": 9.97,
+            "v": 306.2,
+            "uvts": 3.9,
+            "uvis": 16.5
+          },
+          {
+            "t": 42.5,
+            "kw": 3.06,
+            "a": 9.995,
+            "v": 306.1,
+            "uvts": 3.9,
+            "uvis": 16.5
+          },
+          {
+            "t": 43.5,
+            "kw": 3.03,
+            "a": 9.895,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 16.3
+          },
+          {
+            "t": 44.5,
+            "kw": 3.05,
+            "a": 9.97,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 16.3
+          },
+          {
+            "t": 45.5,
+            "kw": 3.04,
+            "a": 9.93,
+            "v": 306.6,
+            "uvts": 3.9,
+            "uvis": 16.2
+          },
+          {
+            "t": 46.5,
+            "kw": 3.07,
+            "a": 10.03,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 16.2
+          },
+          {
+            "t": 47.5,
+            "kw": 3.05,
+            "a": 9.955,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 16.2
+          },
+          {
+            "t": 48.5,
+            "kw": 3.045,
+            "a": 9.97,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 16.1
+          },
+          {
+            "t": 49.5,
+            "kw": 3.04,
+            "a": 9.945,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 16.1
+          },
+          {
+            "t": 50.5,
+            "kw": 3.05,
+            "a": 9.975,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 16.0
+          },
+          {
+            "t": 51.5,
+            "kw": 3.045,
+            "a": 9.945,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 16.0
+          },
+          {
+            "t": 52.5,
+            "kw": 3.035,
+            "a": 9.925,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 15.9
+          },
+          {
+            "t": 53.5,
+            "kw": 3.04,
+            "a": 9.925,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 15.9
+          },
+          {
+            "t": 54.5,
+            "kw": 3.05,
+            "a": 9.97,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 15.9
+          },
+          {
+            "t": 55.5,
+            "kw": 3.045,
+            "a": 9.965,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 15.8
+          },
+          {
+            "t": 56.5,
+            "kw": 3.045,
+            "a": 9.97,
+            "v": 306.2,
+            "uvts": 3.9,
+            "uvis": 15.8
+          },
+          {
+            "t": 57.5,
+            "kw": 3.045,
+            "a": 9.96,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 15.8
+          },
+          {
+            "t": 58.5,
+            "kw": 3.03,
+            "a": 9.95,
+            "v": 305.8,
+            "uvts": 3.9,
+            "uvis": 15.7
+          },
+          {
+            "t": 59.5,
+            "kw": 3.035,
+            "a": 9.92,
+            "v": 306.1,
+            "uvts": 3.9,
+            "uvis": 15.6
+          },
+          {
+            "t": 60.5,
+            "kw": 3.02,
+            "a": 9.895,
+            "v": 306.1,
+            "uvts": 3.9,
+            "uvis": 15.6
+          },
+          {
+            "t": 61.5,
+            "kw": 3.05,
+            "a": 9.945,
+            "v": 306.6,
+            "uvts": 3.9,
+            "uvis": 15.6
+          },
+          {
+            "t": 62.5,
+            "kw": 3.035,
+            "a": 9.925,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 15.5
+          },
+          {
+            "t": 63.5,
+            "kw": 3.04,
+            "a": 9.94,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 15.5
+          },
+          {
+            "t": 64.5,
+            "kw": 3.035,
+            "a": 9.935,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 15.5
+          },
+          {
+            "t": 65.5,
+            "kw": 3.05,
+            "a": 9.96,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 15.5
+          },
+          {
+            "t": 66.5,
+            "kw": 3.04,
+            "a": 9.95,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 15.4
+          },
+          {
+            "t": 67.5,
+            "kw": 3.045,
+            "a": 9.935,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 15.4
+          },
+          {
+            "t": 68.5,
+            "kw": 3.045,
+            "a": 9.97,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 15.35
+          },
+          {
+            "t": 69.5,
+            "kw": 3.04,
+            "a": 9.925,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 15.3
+          },
+          {
+            "t": 70.5,
+            "kw": 3.03,
+            "a": 9.895,
+            "v": 306.9,
+            "uvts": 3.9,
+            "uvis": 15.3
+          },
+          {
+            "t": 71.5,
+            "kw": 3.035,
+            "a": 9.895,
+            "v": 306.6,
+            "uvts": 3.9,
+            "uvis": 15.2
+          },
+          {
+            "t": 72.5,
+            "kw": 3.03,
+            "a": 9.88,
+            "v": 306.7,
+            "uvts": 3.9,
+            "uvis": 15.25
+          },
+          {
+            "t": 73.5,
+            "kw": 3.04,
+            "a": 9.935,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 15.2
+          },
+          {
+            "t": 74.5,
+            "kw": 3.025,
+            "a": 9.89,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 15.2
+          },
+          {
+            "t": 75.5,
+            "kw": 3.04,
+            "a": 9.92,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 15.2
+          },
+          {
+            "t": 76.5,
+            "kw": 3.035,
+            "a": 9.915,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 15.1
+          },
+          {
+            "t": 77.5,
+            "kw": 3.04,
+            "a": 9.94,
+            "v": 306.6,
+            "uvts": 3.9,
+            "uvis": 15.1
+          },
+          {
+            "t": 78.5,
+            "kw": 3.025,
+            "a": 9.9,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 15.1
+          },
+          {
+            "t": 79.5,
+            "kw": 3.025,
+            "a": 9.88,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 15.1
+          },
+          {
+            "t": 80.5,
+            "kw": 3.015,
+            "a": 9.84,
+            "v": 306.3,
+            "uvts": 3.9,
+            "uvis": 15.1
+          },
+          {
+            "t": 81.5,
+            "kw": 3.035,
+            "a": 9.875,
+            "v": 307.2,
+            "uvts": 3.9,
+            "uvis": 15.0
+          },
+          {
+            "t": 82.5,
+            "kw": 3.04,
+            "a": 9.92,
+            "v": 307.1,
+            "uvts": 3.9,
+            "uvis": 15.0
+          },
+          {
+            "t": 83.5,
+            "kw": 3.03,
+            "a": 9.895,
+            "v": 306.9,
+            "uvts": 3.9,
+            "uvis": 15.05
+          },
+          {
+            "t": 84.5,
+            "kw": 3.035,
+            "a": 9.93,
+            "v": 306.9,
+            "uvts": 3.9,
+            "uvis": 15.0
+          },
+          {
+            "t": 85.5,
+            "kw": 3.02,
+            "a": 9.86,
+            "v": 307.1,
+            "uvts": 3.9,
+            "uvis": 15.0
+          },
+          {
+            "t": 86.5,
+            "kw": 3.03,
+            "a": 9.875,
+            "v": 306.8,
+            "uvts": 3.9,
+            "uvis": 15.0
+          },
+          {
+            "t": 87.5,
+            "kw": 3.02,
+            "a": 9.865,
+            "v": 306.8,
+            "uvts": 3.9,
+            "uvis": 14.9
+          },
+          {
+            "t": 88.5,
+            "kw": 3.025,
+            "a": 9.86,
+            "v": 307.3,
+            "uvts": 3.9,
+            "uvis": 14.9
+          },
+          {
+            "t": 89.5,
+            "kw": 3.02,
+            "a": 9.855,
+            "v": 306.8,
+            "uvts": 3.9,
+            "uvis": 14.9
+          },
+          {
+            "t": 90.5,
+            "kw": 3.02,
+            "a": 9.865,
+            "v": 307.4,
+            "uvts": 3.9,
+            "uvis": 14.9
+          },
+          {
+            "t": 91.5,
+            "kw": 3.04,
+            "a": 9.9,
+            "v": 307.3,
+            "uvts": 3.9,
+            "uvis": 14.9
+          },
+          {
+            "t": 92.5,
+            "kw": 3.04,
+            "a": 9.91,
+            "v": 307.3,
+            "uvts": 3.9,
+            "uvis": 14.9
+          },
+          {
+            "t": 93.5,
+            "kw": 3.03,
+            "a": 9.895,
+            "v": 307.3,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 94.5,
+            "kw": 3.025,
+            "a": 9.865,
+            "v": 306.7,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 95.5,
+            "kw": 3.02,
+            "a": 9.87,
+            "v": 306.6,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 96.5,
+            "kw": 3.02,
+            "a": 9.86,
+            "v": 306.9,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 97.5,
+            "kw": 3.015,
+            "a": 9.84,
+            "v": 306.9,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 98.5,
+            "kw": 3.025,
+            "a": 9.885,
+            "v": 306.9,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 99.5,
+            "kw": 3.03,
+            "a": 9.875,
+            "v": 306.9,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 100.5,
+            "kw": 3.015,
+            "a": 9.865,
+            "v": 306.4,
+            "uvts": 3.9,
+            "uvis": 14.8
+          },
+          {
+            "t": 101.5,
+            "kw": 3.01,
+            "a": 9.835,
+            "v": 306.5,
+            "uvts": 3.9,
+            "uvis": 14.7
+          },
+          {
+            "t": 102.5,
+            "kw": 3.025,
+            "a": 9.89,
+            "v": 306.7,
+            "uvts": 3.9,
+            "uvis": 14.7
+          },
+          {
+            "t": 103.5,
+            "kw": 3.025,
+            "a": 9.865,
+            "v": 307.1,
+            "uvts": 3.9,
+            "uvis": 14.7
+          },
+          {
+            "t": 104.5,
+            "kw": 3.02,
+            "a": 9.86,
+            "v": 307.1,
+            "uvts": 3.9,
+            "uvis": 14.7
+          }
+        ],
+        "rate": [
+          {
+            "t": 62.75,
+            "rate": -46.215,
+            "low": -50.482,
+            "high": -41.949,
+            "seg": 1
+          },
+          {
+            "t": 64.75,
+            "rate": -47.154,
+            "low": -55.706,
+            "high": -38.601,
+            "seg": 1
+          },
+          {
+            "t": 66.75,
+            "rate": -45.153,
+            "low": -55.255,
+            "high": -35.052,
+            "seg": 1
+          },
+          {
+            "t": 68.75,
+            "rate": -43.366,
+            "low": -51.542,
+            "high": -35.191,
+            "seg": 1
+          },
+          {
+            "t": 70.75,
+            "rate": -41.555,
+            "low": -48.22,
+            "high": -34.89,
+            "seg": 1
+          },
+          {
+            "t": 72.75,
+            "rate": -39.943,
+            "low": -45.238,
+            "high": -34.649,
+            "seg": 1
+          },
+          {
+            "t": 74.75,
+            "rate": -38.359,
+            "low": -43.154,
+            "high": -33.564,
+            "seg": 1
+          },
+          {
+            "t": 76.75,
+            "rate": -36.682,
+            "low": -40.763,
+            "high": -32.601,
+            "seg": 1
+          },
+          {
+            "t": 78.75,
+            "rate": -35.127,
+            "low": -38.613,
+            "high": -31.642,
+            "seg": 1
+          },
+          {
+            "t": 80.75,
+            "rate": -33.63,
+            "low": -37.184,
+            "high": -30.076,
+            "seg": 1
+          },
+          {
+            "t": 82.75,
+            "rate": -32.299,
+            "low": -35.895,
+            "high": -28.702,
+            "seg": 1
+          },
+          {
+            "t": 84.75,
+            "rate": -30.785,
+            "low": -34.342,
+            "high": -27.228,
+            "seg": 1
+          },
+          {
+            "t": 86.75,
+            "rate": -29.369,
+            "low": -33.316,
+            "high": -25.421,
+            "seg": 1
+          },
+          {
+            "t": 88.75,
+            "rate": -28.233,
+            "low": -32.182,
+            "high": -24.285,
+            "seg": 1
+          },
+          {
+            "t": 90.75,
+            "rate": -26.706,
+            "low": -30.668,
+            "high": -22.744,
+            "seg": 1
+          },
+          {
+            "t": 92.75,
+            "rate": -25.459,
+            "low": -30.024,
+            "high": -20.895,
+            "seg": 1
+          },
+          {
+            "t": 94.75,
+            "rate": -24.592,
+            "low": -28.73,
+            "high": -20.453,
+            "seg": 1
+          },
+          {
+            "t": 96.75,
+            "rate": -23.413,
+            "low": -27.168,
+            "high": -19.659,
+            "seg": 1
+          },
+          {
+            "t": 98.75,
+            "rate": -22.172,
+            "low": -25.92,
+            "high": -18.424,
+            "seg": 1
+          },
+          {
+            "t": 100.75,
+            "rate": -20.908,
+            "low": -25.063,
+            "high": -16.753,
+            "seg": 1
+          },
+          {
+            "t": 102.75,
+            "rate": -19.9,
+            "low": -23.59,
+            "high": -16.211,
+            "seg": 1
+          },
+          {
+            "t": 104.5,
+            "rate": -19.242,
+            "low": -22.39,
+            "high": -16.094,
+            "seg": 1
+          }
+        ],
+        "model": [
+          {
+            "t": 14.75,
+            "rel": 1.28878
+          },
+          {
+            "t": 15.76,
+            "rel": 1.28013
+          },
+          {
+            "t": 16.77,
+            "rel": 1.27168
+          },
+          {
+            "t": 17.78,
+            "rel": 1.26341
+          },
+          {
+            "t": 18.78,
+            "rel": 1.25533
+          },
+          {
+            "t": 19.79,
+            "rel": 1.24742
+          },
+          {
+            "t": 20.8,
+            "rel": 1.23969
+          },
+          {
+            "t": 21.81,
+            "rel": 1.23213
+          },
+          {
+            "t": 22.82,
+            "rel": 1.22474
+          },
+          {
+            "t": 23.83,
+            "rel": 1.21752
+          },
+          {
+            "t": 24.83,
+            "rel": 1.21045
+          },
+          {
+            "t": 25.84,
+            "rel": 1.20354
+          },
+          {
+            "t": 26.85,
+            "rel": 1.19679
+          },
+          {
+            "t": 27.86,
+            "rel": 1.19018
+          },
+          {
+            "t": 28.87,
+            "rel": 1.18372
+          },
+          {
+            "t": 29.88,
+            "rel": 1.17741
+          },
+          {
+            "t": 30.88,
+            "rel": 1.17123
+          },
+          {
+            "t": 31.89,
+            "rel": 1.16519
+          },
+          {
+            "t": 32.9,
+            "rel": 1.15929
+          },
+          {
+            "t": 33.91,
+            "rel": 1.15351
+          },
+          {
+            "t": 34.92,
+            "rel": 1.14787
+          },
+          {
+            "t": 35.93,
+            "rel": 1.14235
+          },
+          {
+            "t": 36.94,
+            "rel": 1.13695
+          },
+          {
+            "t": 37.94,
+            "rel": 1.13167
+          },
+          {
+            "t": 38.95,
+            "rel": 1.12651
+          },
+          {
+            "t": 39.96,
+            "rel": 1.12147
+          },
+          {
+            "t": 40.97,
+            "rel": 1.11653
+          },
+          {
+            "t": 41.98,
+            "rel": 1.11171
+          },
+          {
+            "t": 42.99,
+            "rel": 1.10699
+          },
+          {
+            "t": 43.99,
+            "rel": 1.10238
+          },
+          {
+            "t": 45.0,
+            "rel": 1.09787
+          },
+          {
+            "t": 46.01,
+            "rel": 1.09346
+          },
+          {
+            "t": 47.02,
+            "rel": 1.08914
+          },
+          {
+            "t": 48.03,
+            "rel": 1.08493
+          },
+          {
+            "t": 49.04,
+            "rel": 1.0808
+          },
+          {
+            "t": 50.04,
+            "rel": 1.07677
+          },
+          {
+            "t": 51.05,
+            "rel": 1.07283
+          },
+          {
+            "t": 52.06,
+            "rel": 1.06898
+          },
+          {
+            "t": 53.07,
+            "rel": 1.06521
+          },
+          {
+            "t": 54.08,
+            "rel": 1.06152
+          },
+          {
+            "t": 55.09,
+            "rel": 1.05792
+          },
+          {
+            "t": 56.1,
+            "rel": 1.05439
+          },
+          {
+            "t": 57.1,
+            "rel": 1.05095
+          },
+          {
+            "t": 58.11,
+            "rel": 1.04758
+          },
+          {
+            "t": 59.12,
+            "rel": 1.04428
+          },
+          {
+            "t": 60.13,
+            "rel": 1.04106
+          },
+          {
+            "t": 61.14,
+            "rel": 1.03791
+          },
+          {
+            "t": 62.15,
+            "rel": 1.03483
+          },
+          {
+            "t": 63.15,
+            "rel": 1.03182
+          },
+          {
+            "t": 64.16,
+            "rel": 1.02888
+          },
+          {
+            "t": 65.17,
+            "rel": 1.026
+          },
+          {
+            "t": 66.18,
+            "rel": 1.02318
+          },
+          {
+            "t": 67.19,
+            "rel": 1.02043
+          },
+          {
+            "t": 68.2,
+            "rel": 1.01774
+          },
+          {
+            "t": 69.21,
+            "rel": 1.01511
+          },
+          {
+            "t": 70.21,
+            "rel": 1.01253
+          },
+          {
+            "t": 71.22,
+            "rel": 1.01002
+          },
+          {
+            "t": 72.23,
+            "rel": 1.00756
+          },
+          {
+            "t": 73.24,
+            "rel": 1.00515
+          },
+          {
+            "t": 74.25,
+            "rel": 1.0028
+          },
+          {
+            "t": 75.26,
+            "rel": 1.0005
+          },
+          {
+            "t": 76.26,
+            "rel": 0.99825
+          },
+          {
+            "t": 77.27,
+            "rel": 0.99605
+          },
+          {
+            "t": 78.28,
+            "rel": 0.9939
+          },
+          {
+            "t": 79.29,
+            "rel": 0.99179
+          },
+          {
+            "t": 80.3,
+            "rel": 0.98974
+          },
+          {
+            "t": 81.31,
+            "rel": 0.98773
+          },
+          {
+            "t": 82.31,
+            "rel": 0.98576
+          },
+          {
+            "t": 83.32,
+            "rel": 0.98384
+          },
+          {
+            "t": 84.33,
+            "rel": 0.98196
+          },
+          {
+            "t": 85.34,
+            "rel": 0.98012
+          },
+          {
+            "t": 86.35,
+            "rel": 0.97832
+          },
+          {
+            "t": 87.36,
+            "rel": 0.97657
+          },
+          {
+            "t": 88.37,
+            "rel": 0.97485
+          },
+          {
+            "t": 89.37,
+            "rel": 0.97317
+          },
+          {
+            "t": 90.38,
+            "rel": 0.97152
+          },
+          {
+            "t": 91.39,
+            "rel": 0.96992
+          },
+          {
+            "t": 92.4,
+            "rel": 0.96835
+          },
+          {
+            "t": 93.41,
+            "rel": 0.96681
+          },
+          {
+            "t": 94.42,
+            "rel": 0.96531
+          },
+          {
+            "t": 95.42,
+            "rel": 0.96384
+          },
+          {
+            "t": 96.43,
+            "rel": 0.9624
+          },
+          {
+            "t": 97.44,
+            "rel": 0.961
+          },
+          {
+            "t": 98.45,
+            "rel": 0.95963
+          },
+          {
+            "t": 99.46,
+            "rel": 0.95829
+          },
+          {
+            "t": 100.47,
+            "rel": 0.95697
+          },
+          {
+            "t": 101.47,
+            "rel": 0.95569
+          },
+          {
+            "t": 102.48,
+            "rel": 0.95443
+          },
+          {
+            "t": 103.49,
+            "rel": 0.95321
+          },
+          {
+            "t": 104.5,
+            "rel": 0.95201
+          }
+        ],
+        "projection": [],
+        "markers": {
+          "discontinuities": [
+            14.54
+          ],
+          "burn_in_hours": 100.0,
+          "onset_hours": null,
+          "projected_stabilization_hours": null,
+          "segment_start_hours": 14.75,
+          "assessment_start_hours": 56.5,
+          "assessment_end_hours": 104.5
+        }
+      }
+    },
+    {
+      "lamp_id": "2",
+      "rows": 1266,
+      "recorded_start": "2026-11-26 00:04:00",
+      "recorded_end": "2026-11-30 09:44:00",
+      "recorded_elapsed_hours": 105.67,
+      "reconstructed_operating_hours": 105.04,
+      "full_power_hours": 104.92,
+      "physical_age": "UNKNOWN",
+      "physical_age_at_first_record_hours": null,
+      "recorded_age_range_hours": [
+        9.0,
+        114.0
+      ],
+      "age_counter_resets": 0,
+      "inferred_nominal_power_kw": 2.86,
+      "nominal_power_source": "dominant positive measured kW regime; provisional",
+      "electrical": {
+        "power_kw_median": 2.86,
+        "power_kw_mad": 0.02,
+        "robust_power_variability_percent": 1.037,
+        "current_a_median": 9.48,
+        "voltage_v_median": 302.285,
+        "full_power_fraction": 0.9988,
+        "stability": "UNSTABLE"
+      },
+      "optical": {
+        "uvis_status": "USABLE FOR RELATIVE ANALYSIS",
+        "burn_in_behavior": "DECAYING BURN-IN TRANSIENT",
+        "uvis_raw_ma_median": 16.3,
+        "uvis_corrected_signal_median_ma": 12.3,
+        "uvis_valid_readings": 1259,
+        "uvis_excluded_out_of_range": 6,
+        "uvis_resolution_ma": 0.1,
+        "uvts_informative_readings": 0,
+        "uvts_channel": "UVTS-B",
+        "uvts_raw_ma_median": 0.0,
+        "recorded_interval_uv_change_percent": -19.847,
+        "robust_trend_percent_per_hour": -0.35317,
+        "recent_trend_percent_per_hour": -0.26725,
+        "recent_window_hours": 48.0,
+        "dither_sd_ma": 0.0459
+      },
+      "stabilization": {
+        "status": "NOT STABILIZED",
+        "reasons": [
+          "Still degrading: 26.73 %/100 h loss over 57–104 h (48 h) (95% CI 23.00 to 30.46) — 13.4× the 2 %/100 h stabilization criterion.",
+          "The whole-segment trend model (-18.90 %/100 h now) does not reproduce the measured rate; model-based projections are withheld.",
+          "No significant deceleration of the loss rate; degradation is persisting."
+        ],
+        "criteria": {
+          "window_hours": 48.0,
+          "confirmation_hours": 24.0,
+          "max_loss_rate_percent_per_100h": 2.0,
+          "max_residual_transient_percent": 1.0,
+          "lifetime_rate_percent_per_100h": 0.5579
+        },
+        "current_rate_percent_per_100h": -26.725,
+        "current_rate_ci95_percent_per_100h": [
+          -30.455,
+          -22.996
+        ],
+        "current_rate_quantization_limited": false,
+        "rate_vs_lifetime_limit": 47.91,
+        "hours_to_further_20pct_loss_at_current_rate": 83.0,
+        "decelerating": null,
+        "estimated_onset_hours": null,
+        "assessment_window": {
+          "source": "automatic",
+          "start_hours": 56.5,
+          "end_hours": 104.5,
+          "hours": 48.0,
+          "requested_start_hours": null
+        },
+        "latest_window_rate_percent_per_100h": -26.725,
+        "latest_window_rate_ci95_percent_per_100h": [
+          -30.455,
+          -22.996
+        ],
+        "compliant_hours": 0.0,
+        "confirmation_time_hours": null,
+        "assessed_segment_hours": [
+          14.79,
+          104.5
+        ],
+        "projected_stabilization_hours": null,
+        "projected_stabilization_interval_hours": null,
+        "additional_test_hours": null,
+        "projected_further_loss_percent": null,
+        "model": {
+          "kind": "transient_aging",
+          "label": "Burn-in transient plus persistent aging",
+          "tau_hours": 89.7,
+          "tau_identifiable": false,
+          "consistent_with_recent_window": false,
+          "rmse_percent": 0.843,
+          "current_rate_percent_per_100h": -18.903,
+          "aging_rate_percent_per_100h": 24.051,
+          "aging_rate_ci90_percent_per_100h": [
+            -26.93,
+            35.273
+          ],
+          "remaining_transient_percent": 38.533,
+          "aicc": {
+            "constant": -428.7,
+            "linear": -709.82,
+            "transient": -850.49,
+            "transient_aging": -858.49
+          },
+          "bootstrap_samples": 120,
+          "bootstrap_never_stabilizes_fraction": 0.35
+        },
+        "nominal_100h_assessment": "INDETERMINATE: initial physical age is unknown",
+        "method": "Hourly medians of informative full-power UVIS; OLS log-rate with autocorrelation- and quantization-aware 95% interval over the stable-regime window (longest trailing window ≥ 48 h whose halves show the same rate, or the operator-selected window). Stabilized when the loss rate is within ±2 %/100 h, its 95% interval is not entirely beyond the limit and is resolvable (half-width ≤ 4 %/100 h), the latest 48 h agree, any fitted residual transient is ≤ 1 %, and the regime has lasted ≥ 72 h. AICc-selected trend models with block bootstrap are used for projections of not-yet-stabilized lamps."
+      },
+      "lifetime": {
+        "status": "NOT ESTIMABLE",
+        "reason": "A forecast requires a STABILIZED verdict, known physical age, verified UVIS calibration, and at least 48 h of informative post-burn-in observations.",
+        "post_burn_in_observation_hours": 5.0,
+        "degradation_rate_per_hour": null,
+        "minimum_detectable_rate_per_hour": 0.00188679,
+        "maximum_rate_for_80_percent_at_4000h": 5.5786e-05,
+        "retention_at_4000h": null,
+        "l80_service_hours": null,
+        "confidence": "NOT ESTIMABLE"
+      },
+      "reliability": {
+        "optical_life": {
+          "definition": "Operating hours until UV output falls to 80% of the stabilized level (L80).",
+          "basis": "current loss rate of a lamp that is NOT yet stabilized (pessimistic, informative only)",
+          "l80_hours": 83.0,
+          "l80_lower95_hours": 73.0,
+          "l80_upper95_hours": 97.0,
+          "l80_display": "≈83 h (95% range 73–97 h)",
+          "meets_service_lifetime": "NO",
+          "retention": [
+            {
+              "hours": 500,
+              "expected_percent": 26.3,
+              "lower95_percent": 21.8
+            },
+            {
+              "hours": 1000,
+              "expected_percent": 6.9,
+              "lower95_percent": 4.8
+            },
+            {
+              "hours": 2000,
+              "expected_percent": 0.5,
+              "lower95_percent": 0.2
+            },
+            {
+              "hours": 4000,
+              "expected_percent": 0.0,
+              "lower95_percent": 0.0
+            }
+          ],
+          "total_physical_hours_at_l80": null,
+          "confidence": "INFORMATIVE ONLY",
+          "caveats": [
+            "Extrapolates a short-window rate far beyond the record; long-term aging is usually slower after burn-in but not demonstrated.",
+            "UVIS calibration drift, sleeve fouling and sensor aging are indistinguishable from lamp aging in this signal.",
+            "UVIS calibration is not verified."
+          ],
+          "loss_rate_percent_per_100h": 26.725,
+          "loss_rate_ci95_percent_per_100h": [
+            22.996,
+            30.455
+          ]
+        },
+        "statistical_mtbf": {
+          "definition": "Mean time between catastrophic lamp failures (exponential model, time-terminated test).",
+          "observed_failures": 0,
+          "test_hours": 104.92,
+          "lower_bounds": [
+            {
+              "confidence": 0.6,
+              "mtbf_lower_bound_hours": 115.0
+            },
+            {
+              "confidence": 0.9,
+              "mtbf_lower_bound_hours": 46.0
+            }
+          ],
+          "note": "Zero failures in a short burn-in demonstrate only a weak lower bound; MTBF must come from field/fleet data."
+        }
+      },
+      "qa_screening": "HOLD / EXTEND TEST",
+      "assessment": {
+        "data_quality": "ACCEPTABLE WITH WARNINGS",
+        "electrical_stability": "UNSTABLE",
+        "optical_measurement_reliability": "USABLE FOR RELATIVE ANALYSIS",
+        "stabilization": "NOT STABILIZED",
+        "lifetime_projection": "NOT ESTIMABLE"
+      },
+      "events": [
+        {
+          "at": "2026-11-26 14:44:00",
+          "event": "LAMP SHUTDOWN",
+          "confidence": "inferred from individual electrical readings"
+        },
+        {
+          "at": "2026-11-26 15:14:00",
+          "event": "LAMP START",
+          "confidence": "inferred from individual electrical readings"
+        },
+        {
+          "at": "2026-11-26 15:19:00",
+          "event": "UNEXPLAINED OPTICAL DISCONTINUITY",
+          "relative_change_percent": 20.33,
+          "electrical_power_change_percent": 0.17,
+          "interpretation": "UVIS step is not uniquely attributable; calibration, optical path, local emission, or lamp behavior may contribute.",
+          "status": "hypothesis; operator review required"
+        }
+      ],
+      "issues": [
+        {
+          "severity": "warning",
+          "message": "UVIS frequently operates in the configured 18–20 mA warning region."
+        },
+        {
+          "severity": "warning",
+          "message": "6 UVIS readings fall outside the configured nominal 4–20 mA range and were excluded from quantitative trend analysis."
+        },
+        {
+          "severity": "warning",
+          "message": "Persistent UVIS discontinuity of +20.3% at 2026-11-26 15:19:00; cause is not identifiable from UVIS alone."
+        },
+        {
+          "severity": "warning",
+          "message": "Initial physical lamp age is unknown; elapsed test time is not treated as physical age."
+        },
+        {
+          "severity": "info",
+          "message": "Recorded Lamp-Age spans 9–114 h, but is not used as the reconstructed time coordinate."
+        }
+      ],
+      "recommendations": [
+        "Do not release. UVIS is still falling at 26.73 %/100 h (13× the 2 %/100 h criterion); if sustained, a further 20% loss would occur within ≈83 operating hours.",
+        "Review the lamp, power supply settings, quartz sleeve / optical path fouling and UVIS sensor before continuing burn-in.",
+        "UVIS is recorded at 0.1 mA steps (≈0.8% of signal); finer logging resolution would allow earlier, tighter stabilization decisions.",
+        "Record the lamp's physical age (operating hours before this log) to anchor the nominal 100 h burn-in and lifetime projections.",
+        "Verify UVIS sensor calibration (zero and span) before using absolute values or service-life projections.",
+        "Inspect the unexplained optical discontinuities (sensor/window cleaning, re-mounting, power events) and annotate them in the log."
+      ],
+      "series": {
+        "optical": [
+          {
+            "t": 0.46,
+            "rel": 1.0,
+            "lo": 0.99237,
+            "hi": 1.0,
+            "ma": 17.1,
+            "seg": 0
+          },
+          {
+            "t": 1.5,
+            "rel": 0.99237,
+            "lo": 0.98473,
+            "hi": 0.99237,
+            "ma": 17.0,
+            "seg": 0
+          },
+          {
+            "t": 2.5,
+            "rel": 0.99237,
+            "lo": 0.98473,
+            "hi": 0.99237,
+            "ma": 17.0,
+            "seg": 0
+          },
+          {
+            "t": 3.46,
+            "rel": 0.98473,
+            "lo": 0.98473,
+            "hi": 0.98473,
+            "ma": 16.9,
+            "seg": 0
+          },
+          {
+            "t": 4.5,
+            "rel": 0.9771,
+            "lo": 0.9771,
+            "hi": 0.9771,
+            "ma": 16.8,
+            "seg": 0
+          },
+          {
+            "t": 5.54,
+            "rel": 0.9771,
+            "lo": 0.96947,
+            "hi": 0.9771,
+            "ma": 16.8,
+            "seg": 0
+          },
+          {
+            "t": 6.54,
+            "rel": 0.96947,
+            "lo": 0.96947,
+            "hi": 0.96947,
+            "ma": 16.7,
+            "seg": 0
+          },
+          {
+            "t": 7.54,
+            "rel": 0.96565,
+            "lo": 0.96183,
+            "hi": 0.96947,
+            "ma": 16.65,
+            "seg": 0
+          },
+          {
+            "t": 8.54,
+            "rel": 0.96183,
+            "lo": 0.96183,
+            "hi": 0.96183,
+            "ma": 16.6,
+            "seg": 0
+          },
+          {
+            "t": 9.5,
+            "rel": 0.96183,
+            "lo": 0.9542,
+            "hi": 0.96183,
+            "ma": 16.6,
+            "seg": 0
+          },
+          {
+            "t": 10.46,
+            "rel": 0.9542,
+            "lo": 0.9542,
+            "hi": 0.9542,
+            "ma": 16.5,
+            "seg": 0
+          },
+          {
+            "t": 11.46,
+            "rel": 0.9542,
+            "lo": 0.9542,
+            "hi": 0.9542,
+            "ma": 16.5,
+            "seg": 0
+          },
+          {
+            "t": 12.46,
+            "rel": 0.94656,
+            "lo": 0.94656,
+            "hi": 0.94656,
+            "ma": 16.4,
+            "seg": 0
+          },
+          {
+            "t": 13.46,
+            "rel": 0.94656,
+            "lo": 0.93893,
+            "hi": 0.94656,
+            "ma": 16.4,
+            "seg": 0
+          },
+          {
+            "t": 14.17,
+            "rel": 0.93893,
+            "lo": 0.93893,
+            "hi": 0.94656,
+            "ma": 16.3,
+            "seg": 0
+          },
+          {
+            "t": 14.79,
+            "rel": 1.12977,
+            "lo": 0.94656,
+            "hi": 1.12977,
+            "ma": 18.8,
+            "seg": 1
+          },
+          {
+            "t": 15.5,
+            "rel": 1.12977,
+            "lo": 1.12214,
+            "hi": 1.12977,
+            "ma": 18.8,
+            "seg": 1
+          },
+          {
+            "t": 16.5,
+            "rel": 1.12214,
+            "lo": 1.12214,
+            "hi": 1.12214,
+            "ma": 18.7,
+            "seg": 1
+          },
+          {
+            "t": 17.5,
+            "rel": 1.12214,
+            "lo": 1.1145,
+            "hi": 1.12214,
+            "ma": 18.7,
+            "seg": 1
+          },
+          {
+            "t": 18.5,
+            "rel": 1.1145,
+            "lo": 1.1145,
+            "hi": 1.12214,
+            "ma": 18.6,
+            "seg": 1
+          },
+          {
+            "t": 19.5,
+            "rel": 1.1145,
+            "lo": 1.1145,
+            "hi": 1.1145,
+            "ma": 18.6,
+            "seg": 1
+          },
+          {
+            "t": 20.5,
+            "rel": 1.10687,
+            "lo": 1.10687,
+            "hi": 1.1145,
+            "ma": 18.5,
+            "seg": 1
+          },
+          {
+            "t": 21.5,
+            "rel": 1.10687,
+            "lo": 1.10687,
+            "hi": 1.10687,
+            "ma": 18.5,
+            "seg": 1
+          },
+          {
+            "t": 22.5,
+            "rel": 1.10305,
+            "lo": 1.09924,
+            "hi": 1.10687,
+            "ma": 18.45,
+            "seg": 1
+          },
+          {
+            "t": 23.5,
+            "rel": 1.09924,
+            "lo": 1.09924,
+            "hi": 1.10687,
+            "ma": 18.4,
+            "seg": 1
+          },
+          {
+            "t": 24.5,
+            "rel": 1.09924,
+            "lo": 1.0916,
+            "hi": 1.09924,
+            "ma": 18.4,
+            "seg": 1
+          },
+          {
+            "t": 25.5,
+            "rel": 1.0916,
+            "lo": 1.0916,
+            "hi": 1.0916,
+            "ma": 18.3,
+            "seg": 1
+          },
+          {
+            "t": 26.5,
+            "rel": 1.0916,
+            "lo": 1.08397,
+            "hi": 1.0916,
+            "ma": 18.3,
+            "seg": 1
+          },
+          {
+            "t": 27.5,
+            "rel": 1.08397,
+            "lo": 1.08397,
+            "hi": 1.0916,
+            "ma": 18.2,
+            "seg": 1
+          },
+          {
+            "t": 28.5,
+            "rel": 1.08397,
+            "lo": 1.07634,
+            "hi": 1.08397,
+            "ma": 18.2,
+            "seg": 1
+          },
+          {
+            "t": 29.5,
+            "rel": 1.07634,
+            "lo": 1.07634,
+            "hi": 1.07634,
+            "ma": 18.1,
+            "seg": 1
+          },
+          {
+            "t": 30.5,
+            "rel": 1.0687,
+            "lo": 1.0687,
+            "hi": 1.07634,
+            "ma": 18.0,
+            "seg": 1
+          },
+          {
+            "t": 31.5,
+            "rel": 1.0687,
+            "lo": 1.06107,
+            "hi": 1.0687,
+            "ma": 18.0,
+            "seg": 1
+          },
+          {
+            "t": 32.5,
+            "rel": 1.06107,
+            "lo": 1.05344,
+            "hi": 1.06107,
+            "ma": 17.9,
+            "seg": 1
+          },
+          {
+            "t": 33.5,
+            "rel": 1.05344,
+            "lo": 1.0458,
+            "hi": 1.05344,
+            "ma": 17.8,
+            "seg": 1
+          },
+          {
+            "t": 34.5,
+            "rel": 1.0458,
+            "lo": 1.0458,
+            "hi": 1.0458,
+            "ma": 17.7,
+            "seg": 1
+          },
+          {
+            "t": 35.5,
+            "rel": 1.03817,
+            "lo": 1.03817,
+            "hi": 1.0458,
+            "ma": 17.6,
+            "seg": 1
+          },
+          {
+            "t": 36.5,
+            "rel": 1.03435,
+            "lo": 1.03053,
+            "hi": 1.03817,
+            "ma": 17.55,
+            "seg": 1
+          },
+          {
+            "t": 37.5,
+            "rel": 1.03053,
+            "lo": 1.0229,
+            "hi": 1.03053,
+            "ma": 17.5,
+            "seg": 1
+          },
+          {
+            "t": 38.5,
+            "rel": 1.0229,
+            "lo": 1.01527,
+            "hi": 1.0229,
+            "ma": 17.4,
+            "seg": 1
+          },
+          {
+            "t": 39.5,
+            "rel": 1.01527,
+            "lo": 1.00763,
+            "hi": 1.01527,
+            "ma": 17.3,
+            "seg": 1
+          },
+          {
+            "t": 40.5,
+            "rel": 1.00763,
+            "lo": 1.0,
+            "hi": 1.00763,
+            "ma": 17.2,
+            "seg": 1
+          },
+          {
+            "t": 41.5,
+            "rel": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "ma": 17.1,
+            "seg": 1
+          },
+          {
+            "t": 42.5,
+            "rel": 0.99237,
+            "lo": 0.99237,
+            "hi": 0.99237,
+            "ma": 17.0,
+            "seg": 1
+          },
+          {
+            "t": 43.5,
+            "rel": 0.98473,
+            "lo": 0.98473,
+            "hi": 0.99237,
+            "ma": 16.9,
+            "seg": 1
+          },
+          {
+            "t": 44.5,
+            "rel": 0.9771,
+            "lo": 0.9771,
+            "hi": 0.98473,
+            "ma": 16.8,
+            "seg": 1
+          },
+          {
+            "t": 45.5,
+            "rel": 0.9771,
+            "lo": 0.96947,
+            "hi": 0.9771,
+            "ma": 16.8,
+            "seg": 1
+          },
+          {
+            "t": 46.5,
+            "rel": 0.96947,
+            "lo": 0.96183,
+            "hi": 0.96947,
+            "ma": 16.7,
+            "seg": 1
+          },
+          {
+            "t": 47.5,
+            "rel": 0.96183,
+            "lo": 0.96183,
+            "hi": 0.96183,
+            "ma": 16.6,
+            "seg": 1
+          },
+          {
+            "t": 48.5,
+            "rel": 0.9542,
+            "lo": 0.9542,
+            "hi": 0.96183,
+            "ma": 16.5,
+            "seg": 1
+          },
+          {
+            "t": 49.5,
+            "rel": 0.9542,
+            "lo": 0.94656,
+            "hi": 0.9542,
+            "ma": 16.5,
+            "seg": 1
+          },
+          {
+            "t": 50.5,
+            "rel": 0.94656,
+            "lo": 0.94656,
+            "hi": 0.9542,
+            "ma": 16.4,
+            "seg": 1
+          },
+          {
+            "t": 51.5,
+            "rel": 0.93893,
+            "lo": 0.93893,
+            "hi": 0.94656,
+            "ma": 16.3,
+            "seg": 1
+          },
+          {
+            "t": 52.5,
+            "rel": 0.93893,
+            "lo": 0.93893,
+            "hi": 0.93893,
+            "ma": 16.3,
+            "seg": 1
+          },
+          {
+            "t": 53.5,
+            "rel": 0.9313,
+            "lo": 0.9313,
+            "hi": 0.9313,
+            "ma": 16.2,
+            "seg": 1
+          },
+          {
+            "t": 54.5,
+            "rel": 0.92366,
+            "lo": 0.92366,
+            "hi": 0.9313,
+            "ma": 16.1,
+            "seg": 1
+          },
+          {
+            "t": 55.5,
+            "rel": 0.92366,
+            "lo": 0.92366,
+            "hi": 0.92366,
+            "ma": 16.1,
+            "seg": 1
+          },
+          {
+            "t": 56.5,
+            "rel": 0.91603,
+            "lo": 0.91603,
+            "hi": 0.92366,
+            "ma": 16.0,
+            "seg": 1
+          },
+          {
+            "t": 57.5,
+            "rel": 0.91603,
+            "lo": 0.91603,
+            "hi": 0.91603,
+            "ma": 16.0,
+            "seg": 1
+          },
+          {
+            "t": 58.5,
+            "rel": 0.9084,
+            "lo": 0.9084,
+            "hi": 0.91603,
+            "ma": 15.9,
+            "seg": 1
+          },
+          {
+            "t": 59.5,
+            "rel": 0.9084,
+            "lo": 0.9084,
+            "hi": 0.9084,
+            "ma": 15.9,
+            "seg": 1
+          },
+          {
+            "t": 60.5,
+            "rel": 0.90076,
+            "lo": 0.90076,
+            "hi": 0.9084,
+            "ma": 15.8,
+            "seg": 1
+          },
+          {
+            "t": 61.5,
+            "rel": 0.90076,
+            "lo": 0.90076,
+            "hi": 0.90076,
+            "ma": 15.8,
+            "seg": 1
+          },
+          {
+            "t": 62.5,
+            "rel": 0.90076,
+            "lo": 0.89313,
+            "hi": 0.90076,
+            "ma": 15.8,
+            "seg": 1
+          },
+          {
+            "t": 63.5,
+            "rel": 0.89313,
+            "lo": 0.89313,
+            "hi": 0.89313,
+            "ma": 15.7,
+            "seg": 1
+          },
+          {
+            "t": 64.5,
+            "rel": 0.89313,
+            "lo": 0.8855,
+            "hi": 0.89313,
+            "ma": 15.7,
+            "seg": 1
+          },
+          {
+            "t": 65.5,
+            "rel": 0.8855,
+            "lo": 0.8855,
+            "hi": 0.8855,
+            "ma": 15.6,
+            "seg": 1
+          },
+          {
+            "t": 66.5,
+            "rel": 0.8855,
+            "lo": 0.87786,
+            "hi": 0.8855,
+            "ma": 15.6,
+            "seg": 1
+          },
+          {
+            "t": 67.5,
+            "rel": 0.87786,
+            "lo": 0.87786,
+            "hi": 0.8855,
+            "ma": 15.5,
+            "seg": 1
+          },
+          {
+            "t": 68.5,
+            "rel": 0.87786,
+            "lo": 0.87023,
+            "hi": 0.87786,
+            "ma": 15.5,
+            "seg": 1
+          },
+          {
+            "t": 69.5,
+            "rel": 0.87023,
+            "lo": 0.87023,
+            "hi": 0.87786,
+            "ma": 15.4,
+            "seg": 1
+          },
+          {
+            "t": 70.5,
+            "rel": 0.87023,
+            "lo": 0.87023,
+            "hi": 0.87023,
+            "ma": 15.4,
+            "seg": 1
+          },
+          {
+            "t": 71.5,
+            "rel": 0.87023,
+            "lo": 0.8626,
+            "hi": 0.87023,
+            "ma": 15.4,
+            "seg": 1
+          },
+          {
+            "t": 72.5,
+            "rel": 0.8626,
+            "lo": 0.8626,
+            "hi": 0.87023,
+            "ma": 15.3,
+            "seg": 1
+          },
+          {
+            "t": 73.5,
+            "rel": 0.8626,
+            "lo": 0.85496,
+            "hi": 0.8626,
+            "ma": 15.3,
+            "seg": 1
+          },
+          {
+            "t": 74.5,
+            "rel": 0.8626,
+            "lo": 0.85496,
+            "hi": 0.8626,
+            "ma": 15.3,
+            "seg": 1
+          },
+          {
+            "t": 75.5,
+            "rel": 0.85496,
+            "lo": 0.85496,
+            "hi": 0.8626,
+            "ma": 15.2,
+            "seg": 1
+          },
+          {
+            "t": 76.5,
+            "rel": 0.85496,
+            "lo": 0.85496,
+            "hi": 0.85496,
+            "ma": 15.2,
+            "seg": 1
+          },
+          {
+            "t": 77.5,
+            "rel": 0.85496,
+            "lo": 0.85496,
+            "hi": 0.85496,
+            "ma": 15.2,
+            "seg": 1
+          },
+          {
+            "t": 78.5,
+            "rel": 0.85115,
+            "lo": 0.84733,
+            "hi": 0.85496,
+            "ma": 15.15,
+            "seg": 1
+          },
+          {
+            "t": 79.5,
+            "rel": 0.84733,
+            "lo": 0.84733,
+            "hi": 0.84733,
+            "ma": 15.1,
+            "seg": 1
+          },
+          {
+            "t": 80.5,
+            "rel": 0.84733,
+            "lo": 0.84733,
+            "hi": 0.84733,
+            "ma": 15.1,
+            "seg": 1
+          },
+          {
+            "t": 81.5,
+            "rel": 0.84351,
+            "lo": 0.83969,
+            "hi": 0.84733,
+            "ma": 15.05,
+            "seg": 1
+          },
+          {
+            "t": 82.5,
+            "rel": 0.83969,
+            "lo": 0.83969,
+            "hi": 0.83969,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 83.5,
+            "rel": 0.83969,
+            "lo": 0.83969,
+            "hi": 0.83969,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 84.5,
+            "rel": 0.83969,
+            "lo": 0.83206,
+            "hi": 0.83969,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 85.5,
+            "rel": 0.83969,
+            "lo": 0.83206,
+            "hi": 0.83969,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 86.5,
+            "rel": 0.83969,
+            "lo": 0.83206,
+            "hi": 0.83969,
+            "ma": 15.0,
+            "seg": 1
+          },
+          {
+            "t": 87.5,
+            "rel": 0.83206,
+            "lo": 0.83206,
+            "hi": 0.83206,
+            "ma": 14.9,
+            "seg": 1
+          },
+          {
+            "t": 88.5,
+            "rel": 0.83206,
+            "lo": 0.83206,
+            "hi": 0.83206,
+            "ma": 14.9,
+            "seg": 1
+          },
+          {
+            "t": 89.5,
+            "rel": 0.83206,
+            "lo": 0.82443,
+            "hi": 0.83206,
+            "ma": 14.9,
+            "seg": 1
+          },
+          {
+            "t": 90.5,
+            "rel": 0.82443,
+            "lo": 0.82443,
+            "hi": 0.83206,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 91.5,
+            "rel": 0.82443,
+            "lo": 0.82443,
+            "hi": 0.82443,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 92.5,
+            "rel": 0.82443,
+            "lo": 0.82443,
+            "hi": 0.82443,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 93.5,
+            "rel": 0.82443,
+            "lo": 0.81679,
+            "hi": 0.82443,
+            "ma": 14.8,
+            "seg": 1
+          },
+          {
+            "t": 94.5,
+            "rel": 0.82061,
+            "lo": 0.81679,
+            "hi": 0.82443,
+            "ma": 14.75,
+            "seg": 1
+          },
+          {
+            "t": 95.5,
+            "rel": 0.81679,
+            "lo": 0.81679,
+            "hi": 0.82443,
+            "ma": 14.7,
+            "seg": 1
+          },
+          {
+            "t": 96.5,
+            "rel": 0.81679,
+            "lo": 0.81679,
+            "hi": 0.82443,
+            "ma": 14.7,
+            "seg": 1
+          },
+          {
+            "t": 97.5,
+            "rel": 0.81679,
+            "lo": 0.80916,
+            "hi": 0.81679,
+            "ma": 14.7,
+            "seg": 1
+          },
+          {
+            "t": 98.5,
+            "rel": 0.81679,
+            "lo": 0.80916,
+            "hi": 0.81679,
+            "ma": 14.7,
+            "seg": 1
+          },
+          {
+            "t": 99.5,
+            "rel": 0.81679,
+            "lo": 0.80916,
+            "hi": 0.81679,
+            "ma": 14.7,
+            "seg": 1
+          },
+          {
+            "t": 100.5,
+            "rel": 0.80916,
+            "lo": 0.80916,
+            "hi": 0.81679,
+            "ma": 14.6,
+            "seg": 1
+          },
+          {
+            "t": 101.5,
+            "rel": 0.80916,
+            "lo": 0.80916,
+            "hi": 0.80916,
+            "ma": 14.6,
+            "seg": 1
+          },
+          {
+            "t": 102.5,
+            "rel": 0.80916,
+            "lo": 0.80153,
+            "hi": 0.80916,
+            "ma": 14.6,
+            "seg": 1
+          },
+          {
+            "t": 103.5,
+            "rel": 0.80534,
+            "lo": 0.80153,
+            "hi": 0.80916,
+            "ma": 14.55,
+            "seg": 1
+          },
+          {
+            "t": 104.5,
+            "rel": 0.80153,
+            "lo": 0.80153,
+            "hi": 0.80916,
+            "ma": 14.5,
+            "seg": 1
+          }
+        ],
+        "electrical": [
+          {
+            "t": 0.5,
+            "kw": 2.835,
+            "a": 9.495,
+            "v": 300.1,
+            "uvts": null,
+            "uvis": 17.1
+          },
+          {
+            "t": 1.5,
+            "kw": 2.84,
+            "a": 9.47,
+            "v": 300.6,
+            "uvts": null,
+            "uvis": 17.0
+          },
+          {
+            "t": 2.5,
+            "kw": 2.84,
+            "a": 9.46,
+            "v": 300.8,
+            "uvts": null,
+            "uvis": 17.0
+          },
+          {
+            "t": 3.5,
+            "kw": 2.85,
+            "a": 9.495,
+            "v": 300.8,
+            "uvts": null,
+            "uvis": 16.9
+          },
+          {
+            "t": 4.5,
+            "kw": 2.84,
+            "a": 9.49,
+            "v": 301.1,
+            "uvts": null,
+            "uvis": 16.8
+          },
+          {
+            "t": 5.5,
+            "kw": 2.855,
+            "a": 9.51,
+            "v": 300.8,
+            "uvts": null,
+            "uvis": 16.8
+          },
+          {
+            "t": 6.5,
+            "kw": 2.85,
+            "a": 9.49,
+            "v": 300.6,
+            "uvts": null,
+            "uvis": 16.7
+          },
+          {
+            "t": 7.5,
+            "kw": 2.85,
+            "a": 9.475,
+            "v": 300.6,
+            "uvts": null,
+            "uvis": 16.65
+          },
+          {
+            "t": 8.5,
+            "kw": 2.845,
+            "a": 9.46,
+            "v": 300.8,
+            "uvts": null,
+            "uvis": 16.6
+          },
+          {
+            "t": 9.5,
+            "kw": 2.84,
+            "a": 9.48,
+            "v": 300.8,
+            "uvts": null,
+            "uvis": 16.6
+          },
+          {
+            "t": 10.5,
+            "kw": 2.84,
+            "a": 9.475,
+            "v": 300.6,
+            "uvts": null,
+            "uvis": 16.5
+          },
+          {
+            "t": 11.5,
+            "kw": 2.84,
+            "a": 9.48,
+            "v": 300.5,
+            "uvts": null,
+            "uvis": 16.5
+          },
+          {
+            "t": 12.5,
+            "kw": 2.83,
+            "a": 9.43,
+            "v": 300.9,
+            "uvts": null,
+            "uvis": 16.4
+          },
+          {
+            "t": 13.5,
+            "kw": 2.845,
+            "a": 9.49,
+            "v": 301.2,
+            "uvts": null,
+            "uvis": 16.4
+          },
+          {
+            "t": 14.5,
+            "kw": 2.86,
+            "a": 9.5,
+            "v": 300.7,
+            "uvts": null,
+            "uvis": 16.4
+          },
+          {
+            "t": 15.5,
+            "kw": 2.855,
+            "a": 9.505,
+            "v": 301.1,
+            "uvts": null,
+            "uvis": 18.8
+          },
+          {
+            "t": 16.5,
+            "kw": 2.85,
+            "a": 9.47,
+            "v": 301.5,
+            "uvts": null,
+            "uvis": 18.7
+          },
+          {
+            "t": 17.5,
+            "kw": 2.87,
+            "a": 9.55,
+            "v": 301.3,
+            "uvts": null,
+            "uvis": 18.7
+          },
+          {
+            "t": 18.5,
+            "kw": 2.865,
+            "a": 9.52,
+            "v": 301.4,
+            "uvts": null,
+            "uvis": 18.6
+          },
+          {
+            "t": 19.5,
+            "kw": 2.87,
+            "a": 9.535,
+            "v": 301.4,
+            "uvts": null,
+            "uvis": 18.6
+          },
+          {
+            "t": 20.5,
+            "kw": 2.875,
+            "a": 9.565,
+            "v": 301.4,
+            "uvts": null,
+            "uvis": 18.5
+          },
+          {
+            "t": 21.5,
+            "kw": 2.85,
+            "a": 9.46,
+            "v": 301.6,
+            "uvts": null,
+            "uvis": 18.5
+          },
+          {
+            "t": 22.5,
+            "kw": 2.86,
+            "a": 9.5,
+            "v": 301.5,
+            "uvts": null,
+            "uvis": 18.45
+          },
+          {
+            "t": 23.5,
+            "kw": 2.86,
+            "a": 9.49,
+            "v": 301.7,
+            "uvts": null,
+            "uvis": 18.4
+          },
+          {
+            "t": 24.5,
+            "kw": 2.87,
+            "a": 9.51,
+            "v": 301.3,
+            "uvts": null,
+            "uvis": 18.4
+          },
+          {
+            "t": 25.5,
+            "kw": 2.87,
+            "a": 9.535,
+            "v": 301.7,
+            "uvts": null,
+            "uvis": 18.3
+          },
+          {
+            "t": 26.5,
+            "kw": 2.875,
+            "a": 9.545,
+            "v": 301.3,
+            "uvts": null,
+            "uvis": 18.3
+          },
+          {
+            "t": 27.5,
+            "kw": 2.86,
+            "a": 9.475,
+            "v": 301.8,
+            "uvts": null,
+            "uvis": 18.2
+          },
+          {
+            "t": 28.5,
+            "kw": 2.88,
+            "a": 9.55,
+            "v": 302.1,
+            "uvts": null,
+            "uvis": 18.2
+          },
+          {
+            "t": 29.5,
+            "kw": 2.88,
+            "a": 9.54,
+            "v": 301.5,
+            "uvts": null,
+            "uvis": 18.1
+          },
+          {
+            "t": 30.5,
+            "kw": 2.86,
+            "a": 9.5,
+            "v": 301.7,
+            "uvts": null,
+            "uvis": 18.0
+          },
+          {
+            "t": 31.5,
+            "kw": 2.86,
+            "a": 9.495,
+            "v": 301.7,
+            "uvts": null,
+            "uvis": 18.0
+          },
+          {
+            "t": 32.5,
+            "kw": 2.875,
+            "a": 9.53,
+            "v": 302.4,
+            "uvts": null,
+            "uvis": 17.9
+          },
+          {
+            "t": 33.5,
+            "kw": 2.86,
+            "a": 9.485,
+            "v": 302.2,
+            "uvts": null,
+            "uvis": 17.8
+          },
+          {
+            "t": 34.5,
+            "kw": 2.87,
+            "a": 9.535,
+            "v": 301.8,
+            "uvts": null,
+            "uvis": 17.7
+          },
+          {
+            "t": 35.5,
+            "kw": 2.86,
+            "a": 9.5,
+            "v": 302.0,
+            "uvts": null,
+            "uvis": 17.6
+          },
+          {
+            "t": 36.5,
+            "kw": 2.87,
+            "a": 9.53,
+            "v": 302.0,
+            "uvts": null,
+            "uvis": 17.55
+          },
+          {
+            "t": 37.5,
+            "kw": 2.865,
+            "a": 9.505,
+            "v": 302.2,
+            "uvts": null,
+            "uvis": 17.5
+          },
+          {
+            "t": 38.5,
+            "kw": 2.86,
+            "a": 9.475,
+            "v": 302.0,
+            "uvts": null,
+            "uvis": 17.4
+          },
+          {
+            "t": 39.5,
+            "kw": 2.86,
+            "a": 9.505,
+            "v": 302.1,
+            "uvts": null,
+            "uvis": 17.3
+          },
+          {
+            "t": 40.5,
+            "kw": 2.845,
+            "a": 9.47,
+            "v": 302.5,
+            "uvts": null,
+            "uvis": 17.2
+          },
+          {
+            "t": 41.5,
+            "kw": 2.865,
+            "a": 9.485,
+            "v": 302.2,
+            "uvts": null,
+            "uvis": 17.1
+          },
+          {
+            "t": 42.5,
+            "kw": 2.875,
+            "a": 9.51,
+            "v": 302.3,
+            "uvts": null,
+            "uvis": 17.0
+          },
+          {
+            "t": 43.5,
+            "kw": 2.86,
+            "a": 9.475,
+            "v": 302.3,
+            "uvts": null,
+            "uvis": 16.9
+          },
+          {
+            "t": 44.5,
+            "kw": 2.86,
+            "a": 9.47,
+            "v": 302.5,
+            "uvts": null,
+            "uvis": 16.8
+          },
+          {
+            "t": 45.5,
+            "kw": 2.86,
+            "a": 9.49,
+            "v": 301.9,
+            "uvts": null,
+            "uvis": 16.8
+          },
+          {
+            "t": 46.5,
+            "kw": 2.88,
+            "a": 9.52,
+            "v": 302.1,
+            "uvts": null,
+            "uvis": 16.7
+          },
+          {
+            "t": 47.5,
+            "kw": 2.88,
+            "a": 9.535,
+            "v": 302.5,
+            "uvts": null,
+            "uvis": 16.6
+          },
+          {
+            "t": 48.5,
+            "kw": 2.865,
+            "a": 9.48,
+            "v": 302.7,
+            "uvts": null,
+            "uvis": 16.5
+          },
+          {
+            "t": 49.5,
+            "kw": 2.86,
+            "a": 9.465,
+            "v": 302.2,
+            "uvts": null,
+            "uvis": 16.5
+          },
+          {
+            "t": 50.5,
+            "kw": 2.86,
+            "a": 9.455,
+            "v": 302.7,
+            "uvts": null,
+            "uvis": 16.4
+          },
+          {
+            "t": 51.5,
+            "kw": 2.865,
+            "a": 9.485,
+            "v": 302.1,
+            "uvts": null,
+            "uvis": 16.3
+          },
+          {
+            "t": 52.5,
+            "kw": 2.87,
+            "a": 9.505,
+            "v": 302.6,
+            "uvts": null,
+            "uvis": 16.3
+          },
+          {
+            "t": 53.5,
+            "kw": 2.85,
+            "a": 9.455,
+            "v": 302.5,
+            "uvts": null,
+            "uvis": 16.2
+          },
+          {
+            "t": 54.5,
+            "kw": 2.865,
+            "a": 9.48,
+            "v": 302.4,
+            "uvts": null,
+            "uvis": 16.1
+          },
+          {
+            "t": 55.5,
+            "kw": 2.86,
+            "a": 9.505,
+            "v": 301.9,
+            "uvts": null,
+            "uvis": 16.1
+          },
+          {
+            "t": 56.5,
+            "kw": 2.87,
+            "a": 9.48,
+            "v": 302.7,
+            "uvts": null,
+            "uvis": 16.0
+          },
+          {
+            "t": 57.5,
+            "kw": 2.87,
+            "a": 9.495,
+            "v": 302.6,
+            "uvts": null,
+            "uvis": 16.0
+          },
+          {
+            "t": 58.5,
+            "kw": 2.85,
+            "a": 9.44,
+            "v": 302.7,
+            "uvts": null,
+            "uvis": 15.9
+          },
+          {
+            "t": 59.5,
+            "kw": 2.865,
+            "a": 9.485,
+            "v": 302.6,
+            "uvts": null,
+            "uvis": 15.9
+          },
+          {
+            "t": 60.5,
+            "kw": 2.85,
+            "a": 9.425,
+            "v": 302.3,
+            "uvts": null,
+            "uvis": 15.8
+          },
+          {
+            "t": 61.5,
+            "kw": 2.87,
+            "a": 9.495,
+            "v": 303.1,
+            "uvts": null,
+            "uvis": 15.8
+          },
+          {
+            "t": 62.5,
+            "kw": 2.855,
+            "a": 9.455,
+            "v": 303.0,
+            "uvts": null,
+            "uvis": 15.8
+          },
+          {
+            "t": 63.5,
+            "kw": 2.86,
+            "a": 9.445,
+            "v": 303.1,
+            "uvts": null,
+            "uvis": 15.7
+          },
+          {
+            "t": 64.5,
+            "kw": 2.87,
+            "a": 9.515,
+            "v": 303.5,
+            "uvts": null,
+            "uvis": 15.7
+          },
+          {
+            "t": 65.5,
+            "kw": 2.86,
+            "a": 9.44,
+            "v": 303.2,
+            "uvts": null,
+            "uvis": 15.6
+          },
+          {
+            "t": 66.5,
+            "kw": 2.86,
+            "a": 9.44,
+            "v": 303.7,
+            "uvts": null,
+            "uvis": 15.6
+          },
+          {
+            "t": 67.5,
+            "kw": 2.88,
+            "a": 9.48,
+            "v": 303.7,
+            "uvts": null,
+            "uvis": 15.5
+          },
+          {
+            "t": 68.5,
+            "kw": 2.87,
+            "a": 9.485,
+            "v": 303.2,
+            "uvts": null,
+            "uvis": 15.5
+          },
+          {
+            "t": 69.5,
+            "kw": 2.865,
+            "a": 9.475,
+            "v": 302.8,
+            "uvts": null,
+            "uvis": 15.4
+          },
+          {
+            "t": 70.5,
+            "kw": 2.865,
+            "a": 9.475,
+            "v": 302.9,
+            "uvts": null,
+            "uvis": 15.4
+          },
+          {
+            "t": 71.5,
+            "kw": 2.86,
+            "a": 9.47,
+            "v": 302.9,
+            "uvts": null,
+            "uvis": 15.4
+          },
+          {
+            "t": 72.5,
+            "kw": 2.86,
+            "a": 9.445,
+            "v": 303.0,
+            "uvts": null,
+            "uvis": 15.3
+          },
+          {
+            "t": 73.5,
+            "kw": 2.87,
+            "a": 9.495,
+            "v": 303.0,
+            "uvts": null,
+            "uvis": 15.3
+          },
+          {
+            "t": 74.5,
+            "kw": 2.86,
+            "a": 9.46,
+            "v": 303.0,
+            "uvts": null,
+            "uvis": 15.3
+          },
+          {
+            "t": 75.5,
+            "kw": 2.86,
+            "a": 9.455,
+            "v": 303.4,
+            "uvts": null,
+            "uvis": 15.2
+          },
+          {
+            "t": 76.5,
+            "kw": 2.875,
+            "a": 9.485,
+            "v": 303.4,
+            "uvts": null,
+            "uvis": 15.2
+          },
+          {
+            "t": 77.5,
+            "kw": 2.86,
+            "a": 9.445,
+            "v": 303.6,
+            "uvts": null,
+            "uvis": 15.2
+          },
+          {
+            "t": 78.5,
+            "kw": 2.865,
+            "a": 9.48,
+            "v": 303.1,
+            "uvts": null,
+            "uvis": 15.15
+          },
+          {
+            "t": 79.5,
+            "kw": 2.85,
+            "a": 9.43,
+            "v": 303.5,
+            "uvts": null,
+            "uvis": 15.1
+          },
+          {
+            "t": 80.5,
+            "kw": 2.87,
+            "a": 9.5,
+            "v": 302.9,
+            "uvts": null,
+            "uvis": 15.1
+          },
+          {
+            "t": 81.5,
+            "kw": 2.865,
+            "a": 9.49,
+            "v": 302.9,
+            "uvts": null,
+            "uvis": 15.05
+          },
+          {
+            "t": 82.5,
+            "kw": 2.86,
+            "a": 9.46,
+            "v": 302.4,
+            "uvts": null,
+            "uvis": 15.0
+          },
+          {
+            "t": 83.5,
+            "kw": 2.865,
+            "a": 9.485,
+            "v": 302.9,
+            "uvts": null,
+            "uvis": 15.0
+          },
+          {
+            "t": 84.5,
+            "kw": 2.86,
+            "a": 9.465,
+            "v": 303.3,
+            "uvts": null,
+            "uvis": 15.0
+          },
+          {
+            "t": 85.5,
+            "kw": 2.87,
+            "a": 9.475,
+            "v": 303.4,
+            "uvts": null,
+            "uvis": 15.0
+          },
+          {
+            "t": 86.5,
+            "kw": 2.87,
+            "a": 9.47,
+            "v": 303.0,
+            "uvts": null,
+            "uvis": 15.0
+          },
+          {
+            "t": 87.5,
+            "kw": 2.875,
+            "a": 9.52,
+            "v": 303.4,
+            "uvts": null,
+            "uvis": 14.9
+          },
+          {
+            "t": 88.5,
+            "kw": 2.87,
+            "a": 9.5,
+            "v": 303.0,
+            "uvts": null,
+            "uvis": 14.9
+          },
+          {
+            "t": 89.5,
+            "kw": 2.875,
+            "a": 9.53,
+            "v": 303.2,
+            "uvts": null,
+            "uvis": 14.9
+          },
+          {
+            "t": 90.5,
+            "kw": 2.87,
+            "a": 9.47,
+            "v": 303.0,
+            "uvts": null,
+            "uvis": 14.8
+          },
+          {
+            "t": 91.5,
+            "kw": 2.86,
+            "a": 9.49,
+            "v": 303.2,
+            "uvts": null,
+            "uvis": 14.8
+          },
+          {
+            "t": 92.5,
+            "kw": 2.875,
+            "a": 9.505,
+            "v": 303.0,
+            "uvts": null,
+            "uvis": 14.8
+          },
+          {
+            "t": 93.5,
+            "kw": 2.86,
+            "a": 9.455,
+            "v": 303.3,
+            "uvts": null,
+            "uvis": 14.8
+          },
+          {
+            "t": 94.5,
+            "kw": 2.87,
+            "a": 9.495,
+            "v": 303.2,
+            "uvts": null,
+            "uvis": 14.75
+          },
+          {
+            "t": 95.5,
+            "kw": 2.865,
+            "a": 9.48,
+            "v": 303.3,
+            "uvts": null,
+            "uvis": 14.7
+          },
+          {
+            "t": 96.5,
+            "kw": 2.87,
+            "a": 9.48,
+            "v": 302.2,
+            "uvts": null,
+            "uvis": 14.7
+          },
+          {
+            "t": 97.5,
+            "kw": 2.855,
+            "a": 9.44,
+            "v": 302.8,
+            "uvts": null,
+            "uvis": 14.7
+          },
+          {
+            "t": 98.5,
+            "kw": 2.88,
+            "a": 9.495,
+            "v": 303.8,
+            "uvts": null,
+            "uvis": 14.7
+          },
+          {
+            "t": 99.5,
+            "kw": 2.86,
+            "a": 9.46,
+            "v": 303.3,
+            "uvts": null,
+            "uvis": 14.7
+          },
+          {
+            "t": 100.5,
+            "kw": 2.865,
+            "a": 9.455,
+            "v": 303.0,
+            "uvts": null,
+            "uvis": 14.6
+          },
+          {
+            "t": 101.5,
+            "kw": 2.865,
+            "a": 9.445,
+            "v": 303.4,
+            "uvts": null,
+            "uvis": 14.6
+          },
+          {
+            "t": 102.5,
+            "kw": 2.87,
+            "a": 9.5,
+            "v": 302.6,
+            "uvts": null,
+            "uvis": 14.6
+          },
+          {
+            "t": 103.5,
+            "kw": 2.865,
+            "a": 9.49,
+            "v": 302.7,
+            "uvts": null,
+            "uvis": 14.55
+          },
+          {
+            "t": 104.5,
+            "kw": 2.875,
+            "a": 9.49,
+            "v": 303.4,
+            "uvts": null,
+            "uvis": 14.5
+          }
+        ],
+        "rate": [
+          {
+            "t": 62.79,
+            "rate": -52.837,
+            "low": -64.691,
+            "high": -40.983,
+            "seg": 1
+          },
+          {
+            "t": 64.79,
+            "rate": -53.762,
+            "low": -61.64,
+            "high": -45.884,
+            "seg": 1
+          },
+          {
+            "t": 66.79,
+            "rate": -54.015,
+            "low": -60.606,
+            "high": -47.425,
+            "seg": 1
+          },
+          {
+            "t": 68.79,
+            "rate": -54.059,
+            "low": -60.623,
+            "high": -47.496,
+            "seg": 1
+          },
+          {
+            "t": 70.79,
+            "rate": -53.8,
+            "low": -61.588,
+            "high": -46.013,
+            "seg": 1
+          },
+          {
+            "t": 72.79,
+            "rate": -53.013,
+            "low": -66.804,
+            "high": -39.222,
+            "seg": 1
+          },
+          {
+            "t": 74.79,
+            "rate": -51.785,
+            "low": -64.88,
+            "high": -38.691,
+            "seg": 1
+          },
+          {
+            "t": 76.79,
+            "rate": -50.36,
+            "low": -67.238,
+            "high": -33.482,
+            "seg": 1
+          },
+          {
+            "t": 78.79,
+            "rate": -48.591,
+            "low": -64.539,
+            "high": -32.644,
+            "seg": 1
+          },
+          {
+            "t": 80.79,
+            "rate": -46.55,
+            "low": -62.018,
+            "high": -31.082,
+            "seg": 1
+          },
+          {
+            "t": 82.79,
+            "rate": -44.641,
+            "low": -65.259,
+            "high": -24.023,
+            "seg": 1
+          },
+          {
+            "t": 84.79,
+            "rate": -42.581,
+            "low": -53.093,
+            "high": -32.069,
+            "seg": 1
+          },
+          {
+            "t": 86.79,
+            "rate": -40.108,
+            "low": -48.933,
+            "high": -31.283,
+            "seg": 1
+          },
+          {
+            "t": 88.79,
+            "rate": -38.03,
+            "low": -46.595,
+            "high": -29.466,
+            "seg": 1
+          },
+          {
+            "t": 90.79,
+            "rate": -36.166,
+            "low": -45.023,
+            "high": -27.31,
+            "seg": 1
+          },
+          {
+            "t": 92.79,
+            "rate": -34.564,
+            "low": -40.807,
+            "high": -28.32,
+            "seg": 1
+          },
+          {
+            "t": 94.79,
+            "rate": -32.749,
+            "low": -38.571,
+            "high": -26.927,
+            "seg": 1
+          },
+          {
+            "t": 96.79,
+            "rate": -31.407,
+            "low": -36.128,
+            "high": -26.687,
+            "seg": 1
+          },
+          {
+            "t": 98.79,
+            "rate": -29.808,
+            "low": -34.235,
+            "high": -25.38,
+            "seg": 1
+          },
+          {
+            "t": 100.79,
+            "rate": -28.452,
+            "low": -32.538,
+            "high": -24.365,
+            "seg": 1
+          },
+          {
+            "t": 102.79,
+            "rate": -27.362,
+            "low": -30.945,
+            "high": -23.778,
+            "seg": 1
+          },
+          {
+            "t": 104.5,
+            "rate": -26.725,
+            "low": -30.455,
+            "high": -22.996,
+            "seg": 1
+          }
+        ],
+        "model": [
+          {
+            "t": 14.79,
+            "rel": 1.15763
+          },
+          {
+            "t": 15.8,
+            "rel": 1.15021
+          },
+          {
+            "t": 16.81,
+            "rel": 1.14288
+          },
+          {
+            "t": 17.82,
+            "rel": 1.13567
+          },
+          {
+            "t": 18.82,
+            "rel": 1.12855
+          },
+          {
+            "t": 19.83,
+            "rel": 1.12153
+          },
+          {
+            "t": 20.84,
+            "rel": 1.11462
+          },
+          {
+            "t": 21.85,
+            "rel": 1.1078
+          },
+          {
+            "t": 22.86,
+            "rel": 1.10109
+          },
+          {
+            "t": 23.86,
+            "rel": 1.09446
+          },
+          {
+            "t": 24.87,
+            "rel": 1.08794
+          },
+          {
+            "t": 25.88,
+            "rel": 1.08151
+          },
+          {
+            "t": 26.89,
+            "rel": 1.07517
+          },
+          {
+            "t": 27.9,
+            "rel": 1.06892
+          },
+          {
+            "t": 28.9,
+            "rel": 1.06277
+          },
+          {
+            "t": 29.91,
+            "rel": 1.05671
+          },
+          {
+            "t": 30.92,
+            "rel": 1.05073
+          },
+          {
+            "t": 31.93,
+            "rel": 1.04485
+          },
+          {
+            "t": 32.93,
+            "rel": 1.03905
+          },
+          {
+            "t": 33.94,
+            "rel": 1.03334
+          },
+          {
+            "t": 34.95,
+            "rel": 1.02771
+          },
+          {
+            "t": 35.96,
+            "rel": 1.02217
+          },
+          {
+            "t": 36.97,
+            "rel": 1.01671
+          },
+          {
+            "t": 37.97,
+            "rel": 1.01134
+          },
+          {
+            "t": 38.98,
+            "rel": 1.00604
+          },
+          {
+            "t": 39.99,
+            "rel": 1.00083
+          },
+          {
+            "t": 41.0,
+            "rel": 0.9957
+          },
+          {
+            "t": 42.01,
+            "rel": 0.99065
+          },
+          {
+            "t": 43.01,
+            "rel": 0.98567
+          },
+          {
+            "t": 44.02,
+            "rel": 0.98077
+          },
+          {
+            "t": 45.03,
+            "rel": 0.97595
+          },
+          {
+            "t": 46.04,
+            "rel": 0.9712
+          },
+          {
+            "t": 47.05,
+            "rel": 0.96653
+          },
+          {
+            "t": 48.05,
+            "rel": 0.96193
+          },
+          {
+            "t": 49.06,
+            "rel": 0.95741
+          },
+          {
+            "t": 50.07,
+            "rel": 0.95296
+          },
+          {
+            "t": 51.08,
+            "rel": 0.94858
+          },
+          {
+            "t": 52.09,
+            "rel": 0.94427
+          },
+          {
+            "t": 53.09,
+            "rel": 0.94003
+          },
+          {
+            "t": 54.1,
+            "rel": 0.93585
+          },
+          {
+            "t": 55.11,
+            "rel": 0.93175
+          },
+          {
+            "t": 56.12,
+            "rel": 0.92771
+          },
+          {
+            "t": 57.13,
+            "rel": 0.92375
+          },
+          {
+            "t": 58.13,
+            "rel": 0.91984
+          },
+          {
+            "t": 59.14,
+            "rel": 0.91601
+          },
+          {
+            "t": 60.15,
+            "rel": 0.91223
+          },
+          {
+            "t": 61.16,
+            "rel": 0.90852
+          },
+          {
+            "t": 62.17,
+            "rel": 0.90488
+          },
+          {
+            "t": 63.17,
+            "rel": 0.90129
+          },
+          {
+            "t": 64.18,
+            "rel": 0.89777
+          },
+          {
+            "t": 65.19,
+            "rel": 0.89431
+          },
+          {
+            "t": 66.2,
+            "rel": 0.89091
+          },
+          {
+            "t": 67.21,
+            "rel": 0.88757
+          },
+          {
+            "t": 68.21,
+            "rel": 0.88429
+          },
+          {
+            "t": 69.22,
+            "rel": 0.88106
+          },
+          {
+            "t": 70.23,
+            "rel": 0.8779
+          },
+          {
+            "t": 71.24,
+            "rel": 0.87479
+          },
+          {
+            "t": 72.25,
+            "rel": 0.87174
+          },
+          {
+            "t": 73.25,
+            "rel": 0.86874
+          },
+          {
+            "t": 74.26,
+            "rel": 0.8658
+          },
+          {
+            "t": 75.27,
+            "rel": 0.86291
+          },
+          {
+            "t": 76.28,
+            "rel": 0.86008
+          },
+          {
+            "t": 77.29,
+            "rel": 0.8573
+          },
+          {
+            "t": 78.29,
+            "rel": 0.85457
+          },
+          {
+            "t": 79.3,
+            "rel": 0.8519
+          },
+          {
+            "t": 80.31,
+            "rel": 0.84927
+          },
+          {
+            "t": 81.32,
+            "rel": 0.8467
+          },
+          {
+            "t": 82.32,
+            "rel": 0.84418
+          },
+          {
+            "t": 83.33,
+            "rel": 0.84171
+          },
+          {
+            "t": 84.34,
+            "rel": 0.83929
+          },
+          {
+            "t": 85.35,
+            "rel": 0.83691
+          },
+          {
+            "t": 86.36,
+            "rel": 0.83459
+          },
+          {
+            "t": 87.36,
+            "rel": 0.83231
+          },
+          {
+            "t": 88.37,
+            "rel": 0.83008
+          },
+          {
+            "t": 89.38,
+            "rel": 0.82789
+          },
+          {
+            "t": 90.39,
+            "rel": 0.82575
+          },
+          {
+            "t": 91.4,
+            "rel": 0.82366
+          },
+          {
+            "t": 92.4,
+            "rel": 0.82161
+          },
+          {
+            "t": 93.41,
+            "rel": 0.81961
+          },
+          {
+            "t": 94.42,
+            "rel": 0.81765
+          },
+          {
+            "t": 95.43,
+            "rel": 0.81574
+          },
+          {
+            "t": 96.44,
+            "rel": 0.81386
+          },
+          {
+            "t": 97.44,
+            "rel": 0.81204
+          },
+          {
+            "t": 98.45,
+            "rel": 0.81025
+          },
+          {
+            "t": 99.46,
+            "rel": 0.8085
+          },
+          {
+            "t": 100.47,
+            "rel": 0.8068
+          },
+          {
+            "t": 101.48,
+            "rel": 0.80513
+          },
+          {
+            "t": 102.48,
+            "rel": 0.80351
+          },
+          {
+            "t": 103.49,
+            "rel": 0.80193
+          },
+          {
+            "t": 104.5,
+            "rel": 0.80038
+          }
+        ],
+        "projection": [],
+        "markers": {
+          "discontinuities": [
+            14.63
+          ],
+          "burn_in_hours": 100.0,
+          "onset_hours": null,
+          "projected_stabilization_hours": null,
+          "segment_start_hours": 14.79,
+          "assessment_start_hours": 56.5,
+          "assessment_end_hours": 104.5
+        }
+      }
+    }
+  ]
+}

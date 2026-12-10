@@ -1,0 +1,15 @@
+{
+  "nominal_burn_in_hours": 100.0,
+  "service_lifetime_hours": 4000.0,
+  "minimum_retention": 0.8,
+  "sensor_zero_ma": 4.0,
+  "sensor_min_ma": 4.0,
+  "sensor_max_ma": 20.0,
+  "sensor_warning_ma": 18.0,
+  "full_power_tolerance": 0.03,
+  "maximum_integrated_gap_minutes": 20.0,
+  "stabilization_window_hours": 48.0,
+  "stabilization_confirmation_hours": 24.0,
+  "stabilization_max_loss_rate_percent_per_100h": 2.0,
+  "stabilization_max_residual_transient_percent": 1.0
+}

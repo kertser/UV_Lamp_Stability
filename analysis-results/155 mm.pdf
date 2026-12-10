@@ -1,0 +1,336 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Producer (Lamp QA local report generator) >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3075 >>
+stream
+BT
+/F1 9 Tf
+48 752 Td
+13 TL
+(MP UV LAMP QUALITY ASSURANCE) Tj
+T*
+(Source file: 155 mm.csv) Tj
+T*
+(Batch: Not provided | Manufacturer: Not provided) Tj
+T*
+(Analysis engine: 0.1.0 | SHA-256:) Tj
+T*
+(  513fa9171f5084a3af621cd886a8593c03d10e5e27ee58dc342369dcee6c856e) Tj
+T*
+() Tj
+T*
+(EXECUTIVE SUMMARY) Tj
+T*
+(Screening result: HOLD / EXTEND TEST) Tj
+T*
+(Lamps analyzed: 2) Tj
+T*
+(Burn-in screening and short-test trends do not demonstrate 4,000-hour optical lifetime or) Tj
+T*
+(  MTBF.) Tj
+T*
+(Stabilized lamps: 0/2; median optical life L80: Not estimable; lowest 95% lower bound: Not) Tj
+T*
+(  estimable) Tj
+T*
+(Statistical MTBF \(0 failures in 238.6 lamp-h\): >= 260 h at 60% confidence; >= 104 h at 90%) Tj
+T*
+(  confidence) Tj
+T*
+(Optical life \(L80\) is the internal MTBF surrogate: a conditional extrapolation of the) Tj
+T*
+(  stabilized loss rate. Statistical MTBF needs failure data; burn-in hours give only a zero-) Tj
+T*
+(  failure lower bound.) Tj
+T*
+() Tj
+T*
+(LAMP RESULTS) Tj
+T*
+(Lamp 1: HOLD / EXTEND TEST) Tj
+T*
+(  Recorded interval: 2025-11-05 11:35:33 to 2025-11-10 11:00:13) Tj
+T*
+(  Reconstructed operating time: 119.4 h; full-power time: 119.3 h) Tj
+T*
+(  UVIS reliability: USABLE FOR RELATIVE ANALYSIS; stabilization: NOT STABILIZED) Tj
+T*
+(  Data quality: ACCEPTABLE WITH WARNINGS; electrical stability: STABLE; optical behavior:) Tj
+T*
+(  PERSISTENT OPTICAL DEGRADATION) Tj
+T*
+(  Recorded-window UVIS change: 5.769%; UVTS channel: UVTS-A) Tj
+T*
+(  Lifetime projection: NOT ESTIMABLE) Tj
+T*
+(  Lifetime limitation: A forecast requires a STABILIZED verdict, known physical age,) Tj
+T*
+(  verified UVIS calibration, and at least 48 h of informative post-burn-in observations.) Tj
+T*
+(  Stabilization verdict: NOT STABILIZED) Tj
+T*
+(  Assessment window \(automatic\): 8-119 h \(112 h\)) Tj
+T*
+(  UVIS rate over assessment window: -3.21 %/100 h \(95% CI -4.26 to -2.16; limit +/-2;) Tj
+T*
+(  lifetime-compatible rate 0.5579 %/100 h\)) Tj
+T*
+(  Current loss is 5.8x the rate compatible with the L80 lifetime target.) Tj
+T*
+(  At the current rate a further 20% loss would occur in about 695 h.) Tj
+T*
+(  Trend model: Linear trend \(persistent drift\) \(consistent with the latest window\).) Tj
+T*
+(  - Still degrading: 3.21 %/100 h loss over 7-119 h \(112 h\) \(95% CI 2.16 to 4.26\) - 1.6x the) Tj
+T*
+(  2 %/100 h stabilization criterion.) Tj
+T*
+(  - Fitted persistent aging component of 2.97 %/100 h exceeds the criterion; no plateau is) Tj
+T*
+(  expected.) Tj
+T*
+(  Action: Do not release. UVIS is still falling at 3.21 %/100 h \(2x the 2 %/100 h) Tj
+T*
+(  criterion\); if sustained, a further 20% loss would occur within ~695 operating hours.) Tj
+T*
+(  Action: Review the lamp, power supply settings, quartz sleeve / optical path fouling and) Tj
+T*
+(  UVIS sensor before continuing burn-in.) Tj
+T*
+(  Action: UVIS is recorded at 0.1 mA steps \(~0.9% of signal\); finer logging resolution would) Tj
+T*
+(  allow earlier, tighter stabilization decisions.) Tj
+T*
+(  Action: Record the lamp's physical age \(operating hours before this log\) to anchor the) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3477 >>
+stream
+BT
+/F1 9 Tf
+48 752 Td
+13 TL
+(  nominal 100 h burn-in and lifetime projections.) Tj
+T*
+(  Action: Verify UVIS sensor calibration \(zero and span\) before using absolute values or) Tj
+T*
+(  service-life projections.) Tj
+T*
+(  Optical life L80 \(internal MTBF\): ~695 h \(95% range 524-1,032 h\); meets service lifetime:) Tj
+T*
+(  NO; confidence: INFORMATIVE ONLY) Tj
+T*
+(  Expected UV retention \(expected / 95% worst case\): 500 h 85.2% / 80.8%; 1000 h 72.5% /) Tj
+T*
+(  65.3%; 2000 h 52.6% / 42.7%; 4000 h 27.7% / 18.2%) Tj
+T*
+(  Statistical MTBF: 0 failures in 119.3 h; >= 130 h \(60%\); >= 52 h \(90%\)) Tj
+T*
+(  [WARNING] Lamp-off readings provide supporting evidence for a near-zero dark signal.) Tj
+T*
+(  [WARNING] 7 UVIS readings fall outside the configured nominal 4-20 mA range and were) Tj
+T*
+(  excluded from quantitative trend analysis.) Tj
+T*
+(  [WARNING] Initial physical lamp age is unknown; elapsed test time is not treated as) Tj
+T*
+(  physical age.) Tj
+T*
+(  [INFO] Recorded Lamp-Age spans 0-119 h, but is not used as the reconstructed time) Tj
+T*
+(  coordinate.) Tj
+T*
+() Tj
+T*
+(Lamp 2: HOLD / EXTEND TEST) Tj
+T*
+(  Recorded interval: 2025-11-05 11:35:33 to 2025-11-10 11:00:13) Tj
+T*
+(  Reconstructed operating time: 119.4 h; full-power time: 119.3 h) Tj
+T*
+(  UVIS reliability: USABLE FOR RELATIVE ANALYSIS; stabilization: NOT STABILIZED) Tj
+T*
+(  Data quality: ACCEPTABLE WITH WARNINGS; electrical stability: STABLE; optical behavior:) Tj
+T*
+(  PERSISTENT OPTICAL DEGRADATION) Tj
+T*
+(  Recorded-window UVIS change: 1.053%; UVTS channel: UVTS-B) Tj
+T*
+(  Lifetime projection: NOT ESTIMABLE) Tj
+T*
+(  Lifetime limitation: A forecast requires a STABILIZED verdict, known physical age,) Tj
+T*
+(  verified UVIS calibration, and at least 48 h of informative post-burn-in observations.) Tj
+T*
+(  Stabilization verdict: NOT STABILIZED) Tj
+T*
+(  Assessment window \(automatic\): 8-119 h \(112 h\)) Tj
+T*
+(  UVIS rate over assessment window: -5.82 %/100 h \(95% CI -6.66 to -4.99; limit +/-2;) Tj
+T*
+(  lifetime-compatible rate 0.5579 %/100 h\)) Tj
+T*
+(  Current loss is 10.4x the rate compatible with the L80 lifetime target.) Tj
+T*
+(  At the current rate a further 20% loss would occur in about 383 h.) Tj
+T*
+(  Trend model: Linear trend \(persistent drift\) \(consistent with the latest window\).) Tj
+T*
+(  - Still degrading: 5.82 %/100 h loss over 7-119 h \(112 h\) \(95% CI 4.99 to 6.66\) - 2.9x the) Tj
+T*
+(  2 %/100 h stabilization criterion.) Tj
+T*
+(  - Fitted persistent aging component of 5.69 %/100 h exceeds the criterion; no plateau is) Tj
+T*
+(  expected.) Tj
+T*
+(  Action: Do not release. UVIS is still falling at 5.82 %/100 h \(3x the 2 %/100 h) Tj
+T*
+(  criterion\); if sustained, a further 20% loss would occur within ~383 operating hours.) Tj
+T*
+(  Action: Review the lamp, power supply settings, quartz sleeve / optical path fouling and) Tj
+T*
+(  UVIS sensor before continuing burn-in.) Tj
+T*
+(  Action: UVIS is recorded at 0.1 mA steps \(~1.0% of signal\); finer logging resolution would) Tj
+T*
+(  allow earlier, tighter stabilization decisions.) Tj
+T*
+(  Action: Record the lamp's physical age \(operating hours before this log\) to anchor the) Tj
+T*
+(  nominal 100 h burn-in and lifetime projections.) Tj
+T*
+(  Action: Verify UVIS sensor calibration \(zero and span\) before using absolute values or) Tj
+T*
+(  service-life projections.) Tj
+T*
+(  Optical life L80 \(internal MTBF\): ~383 h \(95% range 335-448 h\); meets service lifetime:) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2634 >>
+stream
+BT
+/F1 9 Tf
+48 752 Td
+13 TL
+(  NO; confidence: INFORMATIVE ONLY) Tj
+T*
+(  Expected UV retention \(expected / 95% worst case\): 500 h 74.7% / 71.7%; 1000 h 55.9% /) Tj
+T*
+(  51.4%; 2000 h 31.2% / 26.4%; 4000 h 9.7% / 7%) Tj
+T*
+(  Statistical MTBF: 0 failures in 119.3 h; >= 130 h \(60%\); >= 52 h \(90%\)) Tj
+T*
+(  [WARNING] Lamp-off readings provide supporting evidence for a near-zero dark signal.) Tj
+T*
+(  [WARNING] 8 UVIS readings fall outside the configured nominal 4-20 mA range and were) Tj
+T*
+(  excluded from quantitative trend analysis.) Tj
+T*
+(  [WARNING] Initial physical lamp age is unknown; elapsed test time is not treated as) Tj
+T*
+(  physical age.) Tj
+T*
+(  [INFO] Recorded Lamp-Age spans 0-119 h, but is not used as the reconstructed time) Tj
+T*
+(  coordinate.) Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(METHOD AND LIMITATIONS) Tj
+T*
+(Lamp age is reconstructed from timestamp intervals and individual electrical activity; the) Tj
+T*
+(  recorded age counter is supplementary.) Tj
+T*
+(Full-power hours use a provisional dominant measured-power regime where rated power was not) Tj
+T*
+(  supplied.) Tj
+T*
+(UVIS is a local relative optical measurement, not a direct measurement of total lamp UV) Tj
+T*
+(  output.) Tj
+T*
+(Relative UVIS uses the configured 4 mA zero offset and only in-range measurements.) Tj
+T*
+(  Calibration and optical-path changes may confound trends.) Tj
+T*
+(Stabilization is judged on the UVIS loss rate of the current stable regime: the record is) Tj
+T*
+(  segmented at statistically significant slope changes \(continuous two-slope log fit,) Tj
+T*
+(  quantization-floored 95% intervals\), and the regime after the last significant change is) Tj
+T*
+(  assessed \(at least the configured window, ending at the latest data\). A lamp is STABILIZED) Tj
+T*
+(  when that rate is within the configured limit, the regime is resolvable \(95% half-width <=) Tj
+T*
+(  2x limit\), the latest window does not contradict it, no identifiable burn-in transient) Tj
+T*
+(  remains, and compliance has lasted for the window plus confirmation time. The operator may) Tj
+T*
+(  override the window start; overrides are recorded.) Tj
+T*
+(Optical life L80 \(the internal MTBF surrogate\) extrapolates the stabilized loss rate at) Tj
+T*
+(  constant rate; it is conditional and of LOW confidence. Statistical MTBF for catastrophic) Tj
+T*
+(  failure uses the zero-failure exponential bound T/-ln\(1-CL\) and is only a weak lower) Tj
+T*
+(  bound.) Tj
+T*
+(Results are reproducible from the source checksum, analysis engine version and recorded) Tj
+T*
+(  settings shown above.) Tj
+T*
+() Tj
+T*
+(Generated: 2026-12-10T12:07:09.234508+00:00) Tj
+ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000133 00000 n 
+0000000203 00000 n 
+0000000267 00000 n 
+0000000393 00000 n 
+0000003520 00000 n 
+0000003646 00000 n 
+0000007175 00000 n 
+0000007302 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 4 0 R >>
+startxref
+9989
+%%EOF

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>MP UV Lamp QA Report</title>
+<style>body{font:15px/1.5 Arial,sans-serif;max-width:980px;margin:40px auto;padding:0 24px;color:#17233b}
+h1{color:#102a43}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{border:1px solid #ccd5df;padding:9px;text-align:left}
+th{background:#edf3f8}.note{background:#fff8e6;padding:14px;border-left:4px solid #d59b00}
+@media print{body{margin:15mm;max-width:none}}</style></head>
+<body><h1>MP UV Lamp Quality Assurance</h1>
+<div class="note"><strong>Screening result: HOLD / EXTEND TEST</strong><br>
+Burn-in screening is not proof of optical L80 compliance or MTBF.</div>
+<table><thead><tr><th>Lamp</th><th>Screening</th><th>Operating hours</th><th>UVIS</th><th>Stabilization</th><th>Lifetime</th></tr></thead>
+<tbody><tr><td>1</td><td>HOLD / EXTEND TEST</td><td>89.79</td><td>USABLE FOR RELATIVE ANALYSIS</td><td>NOT STABILIZED</td><td>NOT ESTIMABLE</td></tr><tr><td>2</td><td>HOLD / EXTEND TEST</td><td>89.87</td><td>USABLE FOR RELATIVE ANALYSIS</td><td>STABILIZING</td><td>NOT ESTIMABLE</td></tr></tbody></table>
+<h2>Engineering notes and limitations</h2><p>MP UV LAMP QUALITY ASSURANCE</p>
+<p>Source file: history_09222024-09262024_1727348014.csv</p>
+<p>Batch: Not provided | Manufacturer: Not provided</p>
+<p>Analysis engine: 0.1.0 | SHA-256: 7bf8dca577389ca3a5deb0652c246671588c5aa154f7255e89bed6f221e67454</p>
+<p>EXECUTIVE SUMMARY</p>
+<p>Screening result: HOLD / EXTEND TEST</p>
+<p>Lamps analyzed: 2</p>
+<p>Burn-in screening and short-test trends do not demonstrate 4,000-hour optical lifetime or MTBF.</p>
+<p>Stabilized lamps: 0/2; median optical life L80: Not estimable; lowest 95% lower bound: Not estimable</p>
+<p>Statistical MTBF (0 failures in 178.8 lamp-h): &gt;= 195 h at 60% confidence; &gt;= 78 h at 90% confidence</p>
+<p>Optical life (L80) is the internal MTBF surrogate: a conditional extrapolation of the stabilized loss rate. Statistical MTBF needs failure data; burn-in hours give only a zero-failure lower bound.</p>
+<p>LAMP RESULTS</p>
+<p>Lamp 1: HOLD / EXTEND TEST</p>
+<p>  Recorded interval: 2024-09-22 00:02:00 to 2024-09-26 10:52:00</p>
+<p>  Reconstructed operating time: 89.79 h; full-power time: 89.58 h</p>
+<p>  UVIS reliability: USABLE FOR RELATIVE ANALYSIS; stabilization: NOT STABILIZED</p>
+<p>  Data quality: ACCEPTABLE WITH WARNINGS; electrical stability: STABLE; optical behavior: BURN-IN TRANSIENT + PERSISTENT DEGRADATION</p>
+<p>  Recorded-window UVIS change: 4.615%; UVTS channel: UVTS-A</p>
+<p>  Lifetime projection: NOT ESTIMABLE</p>
+<p>  Lifetime limitation: A forecast requires a STABILIZED verdict, known physical age, verified UVIS calibration, and at least 48 h of informative post-burn-in observations.</p>
+<p>  Stabilization verdict: NOT STABILIZED</p>
+<p>  Assessment window (automatic): 14-89 h (75 h)</p>
+<p>  UVIS rate over assessment window: -3.06 %/100 h (95% CI -4.35 to -1.77; limit ±2; lifetime-compatible rate 0.5579 %/100 h)</p>
+<p>  Current loss is 5.5x the rate compatible with the L80 lifetime target.</p>
+<p>  At the current rate a further 20% loss would occur in about 730 h.</p>
+<p>  Trend model: Burn-in transient plus persistent aging (consistent with the latest window).</p>
+<p>  - Recent loss is accelerating: 2.82 %/100 h over the last 48 h (95% CI 0.69 to 4.94), above the criterion, although 3.06 %/100 h loss over 14–89 h (75 h) (95% CI 1.77 to 4.35).</p>
+<p>  - Fitted persistent aging component of 3.03 %/100 h exceeds the criterion; no plateau is expected.</p>
+<p>  Action: Do not release. UVIS is still falling at 3.06 %/100 h (2× the 2 %/100 h criterion); if sustained, a further 20% loss would occur within ≈730 operating hours.</p>
+<p>  Action: Review the lamp, power supply settings, quartz sleeve / optical path fouling and UVIS sensor before continuing burn-in.</p>
+<p>  Action: UVIS is recorded at 0.1 mA steps (≈0.7% of signal); finer logging resolution would allow earlier, tighter stabilization decisions.</p>
+<p>  Action: Record the lamp&#x27;s physical age (operating hours before this log) to anchor the nominal 100 h burn-in and lifetime projections.</p>
+<p>  Action: Verify UVIS sensor calibration (zero and span) before using absolute values or service-life projections.</p>
+<p>  Optical life L80 (internal MTBF): ≈730 h (95% range 513–1,262 h); meets service lifetime: NO; confidence: INFORMATIVE ONLY</p>
+<p>  Expected UV retention (expected / 95% worst case): 500 h 85.8% / 80.5%; 1000 h 73.6% / 64.7%; 2000 h 54.2% / 41.9%; 4000 h 29.4% / 17.6%</p>
+<p>  Statistical MTBF: 0 failures in 89.58 h; &gt;= 98 h (60%); &gt;= 39 h (90%)</p>
+<p>  [WARNING] Recorded Lamp-Age decreases 1 time(s); it is treated as supplementary evidence, not true age.</p>
+<p>  [WARNING] UVIS frequently operates in the configured 18–20 mA warning region.</p>
+<p>  [WARNING] Lamp-off readings provide supporting evidence for a near-zero dark signal.</p>
+<p>  [WARNING] 205 UVIS readings fall outside the configured nominal 4–20 mA range and were excluded from quantitative trend analysis.</p>
+<p>  [WARNING] Initial physical lamp age is unknown; elapsed test time is not treated as physical age.</p>
+<p>  [WARNING] Informative full-power UVIS observations span only 89.6 h in this record; this is shorter than the nominal 100 h burn-in target.</p>
+<p>  [INFO] Recorded Lamp-Age spans 0–89 h, but is not used as the reconstructed time coordinate.</p>
+<p>Lamp 2: HOLD / EXTEND TEST</p>
+<p>  Recorded interval: 2024-09-22 00:02:00 to 2024-09-26 10:52:00</p>
+<p>  Reconstructed operating time: 89.87 h; full-power time: 89.25 h</p>
+<p>  UVIS reliability: USABLE FOR RELATIVE ANALYSIS; stabilization: STABILIZING</p>
+<p>  Data quality: ACCEPTABLE WITH WARNINGS; electrical stability: STABLE; optical behavior: INCONCLUSIVE OPTICAL BEHAVIOR</p>
+<p>  Recorded-window UVIS change: 8.333%; UVTS channel: UVTS-B</p>
+<p>  Lifetime projection: NOT ESTIMABLE</p>
+<p>  Lifetime limitation: A forecast requires a STABILIZED verdict, known physical age, verified UVIS calibration, and at least 48 h of informative post-burn-in observations.</p>
+<p>  Stabilization verdict: STABILIZING</p>
+<p>  Assessment window (automatic): 1-89 h (89 h)</p>
+<p>  UVIS rate over assessment window: -1.73 %/100 h (95% CI -3.25 to -0.21; limit ±2; lifetime-compatible rate 0.5579 %/100 h)</p>
+<p>  Current loss is 3.1x the rate compatible with the L80 lifetime target.</p>
+<p>  At the current rate a further 20% loss would occur in about 1290 h.</p>
+<p>  Trend model: Linear trend (persistent drift) (consistent with the latest window).</p>
+<p>  Projected stabilization at about 89 h of test time; additional test time 24 h.</p>
+<p>  - Recent loss is accelerating: 4.50 %/100 h over the last 48 h (95% CI 1.94 to 7.06), above the criterion, although 1.73 %/100 h loss over 1–89 h (89 h) (95% CI 0.21 to 3.25).</p>
+<p>  - Fitted burn-in transient is still decaying toward a plateau.</p>
+<p>  Action: Continue burn-in ≈24 more full-power hours, then re-assess. Projection is conditional on the fitted trend model.</p>
+<p>  Action: UVIS is recorded at 0.1 mA steps (≈0.8% of signal); finer logging resolution would allow earlier, tighter stabilization decisions.</p>
+<p>  Action: Record the lamp&#x27;s physical age (operating hours before this log) to anchor the nominal 100 h burn-in and lifetime projections.</p>
+<p>  Action: Verify UVIS sensor calibration (zero and span) before using absolute values or service-life projections.</p>
+<p>  Optical life L80 (internal MTBF): ≈1,290 h (95% range 686–10,708 h); meets service lifetime: UNDETERMINED; confidence: INFORMATIVE ONLY</p>
+<p>  Expected UV retention (expected / 95% worst case): 500 h 91.7% / 85%; 1000 h 84.1% / 72.2%; 2000 h 70.8% / 52.2%; 4000 h 50.1% / 27.2%</p>
+<p>  Statistical MTBF: 0 failures in 89.25 h; &gt;= 97 h (60%); &gt;= 39 h (90%)</p>
+<p>  [WARNING] Recorded Lamp-Age decreases 1 time(s); it is treated as supplementary evidence, not true age.</p>
+<p>  [WARNING] Lamp-off readings provide supporting evidence for a near-zero dark signal.</p>
+<p>  [WARNING] 206 UVIS readings fall outside the configured nominal 4–20 mA range and were excluded from quantitative trend analysis.</p>
+<p>  [WARNING] Initial physical lamp age is unknown; elapsed test time is not treated as physical age.</p>
+<p>  [WARNING] Informative full-power UVIS observations span only 89.6 h in this record; this is shorter than the nominal 100 h burn-in target.</p>
+<p>  [INFO] Recorded Lamp-Age spans 0–89 h, but is not used as the reconstructed time coordinate.</p>
+<p>METHOD AND LIMITATIONS</p>
+<p>Lamp age is reconstructed from timestamp intervals and individual electrical activity; the recorded age counter is supplementary.</p>
+<p>Full-power hours use a provisional dominant measured-power regime where rated power was not supplied.</p>
+<p>UVIS is a local relative optical measurement, not a direct measurement of total lamp UV output.</p>
+<p>Relative UVIS uses the configured 4 mA zero offset and only in-range measurements. Calibration and optical-path changes may confound trends.</p>
+<p>Stabilization is judged on the UVIS loss rate of the current stable regime: the record is segmented at statistically significant slope changes (continuous two-slope log fit, quantization-floored 95% intervals), and the regime after the last significant change is assessed (at least the configured window, ending at the latest data). A lamp is STABILIZED when that rate is within the configured limit, the regime is resolvable (95% half-width &lt;= 2x limit), the latest window does not contradict it, no identifiable burn-in transient remains, and compliance has lasted for the window plus confirmation time. The operator may override the window start; overrides are recorded.</p>
+<p>Optical life L80 (the internal MTBF surrogate) extrapolates the stabilized loss rate at constant rate; it is conditional and of LOW confidence. Statistical MTBF for catastrophic failure uses the zero-failure exponential bound T/-ln(1-CL) and is only a weak lower bound.</p>
+<p>Results are reproducible from the source checksum, analysis engine version and recorded settings shown above.</p>
+<p>Generated: 2026-12-10T12:07:17.832460+00:00</p>
+<p>For a PDF copy, use the browser's Print command and select Save as PDF.</p></body></html>
