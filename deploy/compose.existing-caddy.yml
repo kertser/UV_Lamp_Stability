@@ -1,0 +1,16 @@
+services:
+  # Do not publish ports or start another proxy in the shared-proxy deployment.
+  caddy:
+    profiles: ["standalone"]
+
+  lamp-qa:
+    networks:
+      default: {}
+      proxy:
+        aliases:
+          - lampqa-app
+
+networks:
+  proxy:
+    external: true
+    name: ${CADDY_NETWORK:?Set CADDY_NETWORK to the existing Caddy Docker network}
