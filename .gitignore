@@ -8,3 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local CLI output (curated reference results live in analysis-results/)
+lamp-qa-results/
+
+# Deployment secrets
+.env
+deploy/certs/*
+!deploy/certs/.gitkeep

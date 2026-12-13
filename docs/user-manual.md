@@ -25,8 +25,8 @@ The original age counter is shown as a range and any age decreases are flagged. 
 
 ## 4. Export
 
-Download a Word or PDF report from the browser, or use the CLI to export JSON/HTML/DOCX/PDF. The HTML report can also be printed to PDF in a browser. Reports include the source checksum, engine version, observed assumptions, warnings, and scientific limitations.
+Use the buttons above the results: **⬇ PDF report**, **⬇ Word**, **⬇ HTML** (self-contained, printable) or **⬇ JSON** (full analysis data). PDF, Word and HTML reports carry the Atlantium branding and contain the executive summary, per-lamp verdicts, all charts (optical output, loss rate, electrical), key-figure and comparison tables, optical life/MTBF, recommended actions, settings and the source checksum, engine version, assumptions, warnings and scientific limitations. Manual assessment windows are included. The CLI exports the same formats in batch.
 
-## Local-data handling
+## Data handling and access
 
-The default server listens only on `127.0.0.1`. Files are processed in memory and not retained by the application. Browser downloads are saved according to the browser's normal download settings. The local API has no authentication; do not bind it to a shared network without adding appropriate access controls.
+Files are processed in memory and are not stored by the application; browser downloads follow the browser's normal download settings. A local run (`python -m lamp_qa.server`) listens only on `127.0.0.1`. The hosted instance (`https://lampqa.atlantium.com`) is served through the Caddy HTTPS proxy and is intended for the internal network/VPN only — the application has no user authentication.

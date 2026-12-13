@@ -1,13 +1,60 @@
+# MP UV Lamp QA — lampqa.atlantium.com
+#   cp .env.example .env      # adjust domain / TLS mode
+#   docker compose up -d --build
+name: lampqa
+
 services:
   lamp-qa:
     build: .
-    ports:
-      - "127.0.0.1:8765:8765"
+    image: atlantium/lamp-qa:latest
+    restart: unless-stopped
+    # Only reachable through Caddy; not published on the host.
+    expose:
+      - "8765"
     read_only: true
     tmpfs:
-      - /tmp
+      - /tmp:size=256m
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
-    restart: "no"
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      lamp-qa:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      LAMPQA_DOMAIN: ${LAMPQA_DOMAIN:-lampqa.atlantium.com}
+      LAMPQA_TLS: ${LAMPQA_TLS:-}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./deploy/certs:/etc/caddy/certs:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  caddy_data:
+  caddy_config:

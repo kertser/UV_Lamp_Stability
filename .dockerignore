@@ -1,0 +1,22 @@
+# Build context: only pyproject.toml, uv.lock, README.md, lamp_qa/ and config/ are needed.
+**/__pycache__
+**/*.py[oc]
+.git
+.gitignore
+.idea
+.vscode
+.venv
+.env
+.env.*
+.python-version
+Dockerfile
+.dockerignore
+docker-compose*.yml
+deploy
+docs
+tests
+analysis-results
+lamp-qa-results
+Lamps Operating History Examples
+*.md
+!README.md

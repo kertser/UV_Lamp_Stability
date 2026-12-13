@@ -512,7 +512,8 @@ function mountCharts(analysis, lamp, index) {
   if (mk.burn_in_hours != null) vMarkers.push({ x: mk.burn_in_hours, label: `${analysis.settings.nominal_burn_in_hours} h burn-in`, color: "#64748b" });
   (mk.discontinuities || []).forEach((t) => vMarkers.push({ x: t, label: "discontinuity", color: "#c2416b", dash: "2 3" }));
   if (mk.onset_hours != null && !(mk.assessment_start_hours != null && Math.abs(mk.onset_hours - mk.assessment_start_hours) < 2)) vMarkers.push({ x: mk.onset_hours, label: "compliance onset", color: "#15803d" });
-  if (mk.projected_stabilization_hours != null && end != null && mk.projected_stabilization_hours > end) vMarkers.push({ x: mk.projected_stabilization_hours, label: "projected stabilization", color: "#b45309" });
+  if (mk.projected_stabilization_hours != null && end != null && mk.projected_stabilization_hours > end + 0.5
+    && !["STABILIZED", "STABLE FROM START"].includes(s.status)) vMarkers.push({ x: mk.projected_stabilization_hours, label: "projected stabilization", color: "#b45309" });
   const aw = mk.assessment_start_hours != null && mk.assessment_end_hours != null
     ? [{ x0: mk.assessment_start_hours, x1: mk.assessment_end_hours, color: "rgba(22,163,74,0.09)", label: `${s.assessment_window?.source === "manual" ? "manual" : "assessment"} window`, textColor: "#15803d" }]
     : [];

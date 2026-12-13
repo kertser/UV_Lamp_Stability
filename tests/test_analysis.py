@@ -3,12 +3,13 @@ import io
 import json
 import math
 from pathlib import Path
+import re
 import unittest
 import zipfile
 
 from lamp_qa.analysis import DEFAULT_SETTINGS, analyze_bytes
 from lamp_qa.ingest import parse_datetime, parse_number, read_table
-from lamp_qa.reports import report_docx, report_html, report_pdf
+from lamp_qa.reports import build_report, render_docx, render_html, render_pdf, report_docx, report_html, report_pdf
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "Lamps Operating History Examples"
@@ -233,17 +234,101 @@ class StabilizationTests(unittest.TestCase):
 
 
 class ReportTests(unittest.TestCase):
-    def test_report_outputs_are_valid_packages(self):
-        result = analyze_bytes("synthetic.csv", make_csv(count=25))
-        docx = report_docx(result)
+    CREDIT = b"Mike Kertser, Atlantium Technologies 2026"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.synthetic = analyze_bytes("synthetic.csv", make_csv(count=25))
+        cls.real = analyze_bytes("4.xlsx", (DATA / "4.xlsx").read_bytes())
+
+    def assert_docx(self, docx):
         with zipfile.ZipFile(io.BytesIO(docx)) as archive:
-            self.assertIn("word/document.xml", archive.namelist())
+            names = archive.namelist()
+            self.assertIn("word/document.xml", names)
             self.assertIn(b"MP UV Lamp Quality Assurance", archive.read("word/document.xml"))
-        pdf = report_pdf(result)
-        self.assertTrue(pdf.startswith(b"%PDF-1.4"))
-        self.assertIn(b"/Kids [5 0 R", pdf)
-        self.assertNotIn(b"?", pdf.split(b"stream", 1)[1].split(b"endstream", 1)[0])
-        self.assertIn(b"NOT ESTIMABLE", report_html(result))
+            footers = [archive.read(name) for name in names if name.startswith("word/footer")]
+            self.assertTrue(any(self.CREDIT in footer for footer in footers))
+            self.assertTrue(any(name.startswith("word/media/") for name in names))
+            return sum(name.startswith("word/media/") for name in names)
+
+    def assert_pdf(self, pdf):
+        self.assertTrue(pdf.startswith(b"%PDF-"))
+        self.assertIn(b"/Subtype /Image", pdf)
+        self.assertIn(b"/Author (Mike Kertser, Atlantium Technologies)", pdf)
+        return len(re.findall(rb"/Type /Page\b", pdf))
+
+    def test_report_outputs_are_valid_packages(self):
+        self.assert_docx(report_docx(self.synthetic))
+        self.assertGreater(self.assert_pdf(report_pdf(self.synthetic)), 1)
+        html = report_html(self.synthetic)
+        self.assertIn(b"NOT ESTIMABLE", html)
+        self.assertIn(self.CREDIT, html)
+
+    def test_full_report_contains_branding_charts_and_tables(self):
+        report = build_report(self.real)
+        self.assertEqual(report.source_name, "4.xlsx")
+        self.assertGreaterEqual(self.assert_docx(render_docx(report)), 6)
+        self.assertGreaterEqual(self.assert_pdf(render_pdf(report)), 8)
+        html = render_html(report)
+        self.assertIn(self.CREDIT, html)
+        self.assertGreaterEqual(html.count(b"data:image/png;base64,"), 6)
+        self.assertGreaterEqual(html.count(b"<table"), 10)
+        self.assertNotIn(b"<script", html.lower())
+
+
+class ServerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from http.server import ThreadingHTTPServer
+        import threading
+
+        from lamp_qa.server import LampQAHandler
+
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), LampQAHandler)
+        cls.server.daemon_threads = True
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+        cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def fetch(self, path, payload=None):
+        import urllib.error
+        import urllib.request
+
+        data = json.dumps(payload).encode() if payload is not None else None
+        request = urllib.request.Request(self.base + path, data=data, headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return response.status, response.headers, response.read()
+        except urllib.error.HTTPError as error:
+            with error:
+                return error.code, error.headers, error.read()
+
+    def test_branded_page_assets_and_security_headers(self):
+        status, headers, body = self.fetch("/")
+        self.assertEqual(status, 200)
+        self.assertIn("frame-ancestors 'none'", headers["Content-Security-Policy"])
+        self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
+        self.assertIn(b"Mike Kertser, Atlantium Technologies 2026", body)
+        for asset in ("atlantium-logo.png", "alpha-numerical-logo.png"):
+            self.assertIn(f"/assets/{asset}".encode(), body)
+            status, headers, content = self.fetch(f"/assets/{asset}")
+            self.assertEqual((status, headers["Content-Type"]), (200, "image/png"))
+            self.assertTrue(content.startswith(b"\x89PNG"))
+        self.assertEqual(self.fetch("/favicon.ico")[0], 200)
+        for path in ("/assets/../server.py", "/assets/missing.png", "/server.py", "/../pyproject.toml"):
+            self.assertEqual(self.fetch(path)[0], 404, path)
+
+    def test_report_endpoint(self):
+        analysis = analyze_bytes("synthetic run.csv", make_csv(count=25))
+        status, headers, body = self.fetch("/api/report", {"analysis": analysis, "format": "html"})
+        self.assertEqual(status, 200)
+        self.assertEqual(headers["Content-Disposition"], 'attachment; filename="lamp-qa-report-synthetic_run.html"')
+        self.assertIn(b"NOT ESTIMABLE", body)
+        self.assertEqual(self.fetch("/api/report", {"analysis": analysis, "format": "exe"})[0], 400)
 
 
 if __name__ == "__main__":

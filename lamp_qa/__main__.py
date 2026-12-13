@@ -8,7 +8,6 @@ from pathlib import Path
 import sys
 
 from .analysis import analyze_bytes
-from .reports import report_docx, report_html, report_pdf
 
 
 def main() -> None:
@@ -45,22 +44,24 @@ def main() -> None:
 
     output = Path(args.out_dir)
     output.mkdir(parents=True, exist_ok=True)
+    report_formats = [name for name in args.formats if name != "json"]
+    if report_formats:
+        from .reports import build_report, render_docx, render_html, render_pdf
+
+        renderers = {"html": render_html, "docx": render_docx, "pdf": render_pdf}
     failed = False
     for input_name in args.files:
         source = Path(input_name)
         try:
             result = analyze_bytes(source.name, source.read_bytes(), metadata=metadata, settings=settings)
             stem = source.stem
-            for format_name in args.formats:
-                target = output / f"{stem}.{format_name}"
-                if format_name == "json":
-                    target.write_text(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
-                elif format_name == "html":
-                    target.write_bytes(report_html(result))
-                elif format_name == "docx":
-                    target.write_bytes(report_docx(result))
-                elif format_name == "pdf":
-                    target.write_bytes(report_pdf(result))
+            if "json" in args.formats:
+                (output / f"{stem}.json").write_text(
+                    json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+            if report_formats:
+                report = build_report(result)
+                for format_name in report_formats:
+                    (output / f"{stem}.{format_name}").write_bytes(renderers[format_name](report))
             print(f"{source.name}: {result['summary']['overall_screening']} ({result['summary']['lamp_count']} lamp(s))")
         except (OSError, ValueError) as exc:
             print(f"{source.name}: ERROR: {exc}", file=sys.stderr)

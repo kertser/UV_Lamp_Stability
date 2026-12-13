@@ -1,0 +1,41 @@
+# Caddy reverse proxy for MP UV Lamp QA.
+#
+# LAMPQA_DOMAIN  site address (default lampqa.atlantium.com)
+# LAMPQA_TLS     optional TLS directive, e.g.
+#                  (empty)                    automatic public certificate (ACME)
+#                  tls it@atlantium.com       ACME with account e-mail
+#                  tls internal               Caddy internal CA
+#                  tls /etc/caddy/certs/lampqa.crt /etc/caddy/certs/lampqa.key
+# LAMPQA_UPSTREAM  application address (default lamp-qa:8765)
+{
+	skip_install_trust
+}
+
+{$LAMPQA_DOMAIN:lampqa.atlantium.com} {
+	{$LAMPQA_TLS}
+
+	encode zstd gzip
+
+	# Each file is posted as one base64 JSON request (≤ 25 MB raw ≈ 34 MB encoded); the app caps requests at 50 MB.
+	request_body {
+		max_size 60MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	reverse_proxy {$LAMPQA_UPSTREAM:lamp-qa:8765} {
+		health_uri /health
+		health_interval 10s
+		health_timeout 5s
+		# Ride out short app restarts instead of failing immediately.
+		lb_try_duration 10s
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

@@ -1,54 +1,70 @@
 # MP UV Lamp QA
 
-A local-first, dependency-free engineering tool for inspecting medium-pressure UV lamp operating histories. It reads CSV/XLSX files, reconstructs operating time from timestamped electrical evidence, diagnoses UVIS data quality, screens stabilization, and exports reproducible reports. Analysis is performed locally; uploads are held in memory and are not sent to external services.
+**Atlantium Technologies** engineering tool for inspecting medium-pressure UV lamp operating histories. It reads CSV/XLSX files, reconstructs operating time from timestamped electrical evidence, diagnoses UVIS data quality, screens stabilization, and exports branded, reproducible reports (PDF, Word, HTML, JSON). Uploads are processed in memory on the server, never stored, and never sent to external services.
 
 ## Run locally
 
-Python 3.11 or later is required; no third-party packages are needed.
+Python 3.11 or later is required. Runtime dependencies (`matplotlib` for report charts, `python-docx` for Word and `reportlab` for PDF) are pinned in `uv.lock`:
 
 ```powershell
-python -m lamp_qa.server
+uv sync
+uv run python -m lamp_qa.server
 ```
 
-Open <http://127.0.0.1:8765/>. The server binds to loopback by default. Keep it on loopback unless you have deliberately configured a trusted, protected network deployment.
+Open <http://127.0.0.1:8765/>. The server binds to loopback by default; for network access use the Docker/Caddy deployment below.
 
-Docker is optional:
+## Deploy with Docker and Caddy (lampqa.atlantium.com)
 
-```powershell
-docker compose up --build
+The compose stack runs two containers: `lamp-qa` (the app, read-only, non-root, not published on the host) and `caddy` (HTTPS reverse proxy on ports 80/443, HTTP/3 on 443/udp, gzip/zstd, HSTS, 60 MB upload limit, upstream health checks).
+
+```bash
+cp .env.example .env          # set LAMPQA_DOMAIN and the TLS mode
+docker compose up -d --build
+docker compose logs -f caddy  # watch certificate issuance
 ```
 
-Compose publishes only on `127.0.0.1:8765` and runs the container read-only as a non-root user.
+1. Point the DNS record `lampqa.atlantium.com` at the Docker host and allow inbound 80/tcp, 443/tcp and 443/udp.
+2. Choose the TLS mode with `LAMPQA_TLS` in `.env`:
+   - *empty* — automatic Let's Encrypt/ZeroSSL certificate. Requires the host to be reachable from the internet on ports 80/443. To register an ACME e-mail, use `LAMPQA_TLS=tls it@atlantium.com`.
+   - `tls /etc/caddy/certs/lampqa.crt /etc/caddy/certs/lampqa.key` — corporate or wildcard certificate. Place the PEM files in `deploy/certs/` (git-ignored).
+   - `tls internal` — Caddy's private CA for internal/VPN-only hosts. Distribute the root certificate to clients: `docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./lampqa-root.crt`.
+3. Update after `git pull` with `docker compose up -d --build`. Certificates persist in the `caddy_data` volume.
+
+The application has **no user authentication**: expose it only on the internal network or VPN, or add access control in `deploy/Caddyfile` (for example `basic_auth` or an IP allow-list with `remote_ip`).
 
 ## Analyze files from the command line
 
 ```powershell
-python -m lamp_qa "Lamps Operating History Examples\1.csv" "Lamps Operating History Examples\4.xlsx"
+uv run python -m lamp_qa "Lamps Operating History Examples\1.csv" "Lamps Operating History Examples\4.xlsx"
 ```
 
 Reports are written to `lamp-qa-results` as JSON, HTML, Word (`.docx`), and PDF. Choose formats and an output directory as needed:
 
 ```powershell
-python -m lamp_qa "Lamps Operating History Examples\1.csv" --formats json html --out-dir results
-python -m lamp_qa "Lamps Operating History Examples\1.csv" --initial-age-hours 128 --rated-power-kw 3.0
-python -m lamp_qa "Lamps Operating History Examples\1.csv" --metadata-json test-metadata.json
-python -m lamp_qa "Lamps Operating History Examples\1.csv" --settings-json config\default_settings.json
+uv run python -m lamp_qa "Lamps Operating History Examples\1.csv" --formats pdf docx --out-dir results
+uv run python -m lamp_qa "Lamps Operating History Examples\1.csv" --initial-age-hours 128 --rated-power-kw 3.0
+uv run python -m lamp_qa "Lamps Operating History Examples\1.csv" --metadata-json test-metadata.json
+uv run python -m lamp_qa "Lamps Operating History Examples\1.csv" --settings-json config\default_settings.json
 ```
 
 `--initial-age-hours` is the operator-confirmed physical age at the first timestamp in that file. `--rated-power-kw` should be provided only when verified. A JSON metadata object may also contain `batch_id`, `manufacturer`, `lamp_model`, `initial_physical_age_hours`, `rated_power_kw`, and `calibration_verified`.
 
+## Reports
+
+PDF, Word and HTML reports share one layout with Atlantium branding (logo header, page numbers, *Mike Kertser, Atlantium Technologies 2026* footer): cover page, executive summary with per-lamp verdicts, test configuration and data integrity, batch comparison, optical life and reliability (L80, retention, MTBF), detailed per-lamp results with optical, loss-rate and electrical charts, conclusions and recommended actions, method and limitations, and appendices (settings, trend-model selection, event log, source columns and checksum). HTML reports are self-contained (embedded images, no scripts) and print cleanly to PDF. JSON contains the full analysis for reproducibility.
+
 ## Validation
 
-Run the dependency-free automated tests:
+Run the automated tests:
 
 ```powershell
-python -m unittest discover -s tests -v
+uv run python -m unittest discover -s tests -v
 ```
 
 Analyze all supplied reference files (results are in `analysis-results/`):
 
 ```powershell
-python -m lamp_qa (Get-ChildItem "Lamps Operating History Examples" -File).FullName --out-dir analysis-results
+uv run python -m lamp_qa (Get-ChildItem "Lamps Operating History Examples" -File).FullName --out-dir analysis-results
 ```
 
 ## Scientific interpretation
@@ -66,9 +82,15 @@ See [the methodology notes](docs/methodology.md), [operator guide](docs/user-man
 - `lamp_qa/ingest.py` — CSV/XLSX parsing and channel recognition.
 - `lamp_qa/analysis.py` — operating time, electrical/optical diagnostics, stabilization integration and conservative lifetime eligibility.
 - `lamp_qa/stability.py` — rate-based stabilization engine (window rates, trend models, bootstrap projections, verdicts).
-- `lamp_qa/server.py`, `lamp_qa/web/` — local web interface and API.
-- `lamp_qa/reports.py` — HTML, DOCX and PDF exports.
-- `tests/` — synthetic checks and reference-file regression tests.
+- `lamp_qa/server.py`, `lamp_qa/web/` — web interface and API.
+- `lamp_qa/reports.py`, `lamp_qa/reporting/` — report model, matplotlib charts and the PDF/DOCX/HTML renderers.
+- `lamp_qa/assets/` — Atlantium and Alpha-Numerical logos, banner and icons.
+- `Dockerfile`, `docker-compose.yml`, `deploy/Caddyfile`, `.env.example` — container deployment behind Caddy.
+- `tests/` — synthetic checks, reference-file regression tests, report and server tests.
 - `config/default_settings.json` — provisional engineering defaults.
 
 The current implementation is a transparent QA screening foundation, not a validated lifetime predictor or a complete project-history database. Its limitations are documented rather than hidden.
+
+---
+
+Mike Kertser, Atlantium Technologies 2026
