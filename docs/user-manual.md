@@ -29,4 +29,4 @@ Use the buttons above the results: **⬇ PDF report**, **⬇ Word**, **⬇ HTML*
 
 ## Data handling and access
 
-Files are processed in memory and are not stored by the application; browser downloads follow the browser's normal download settings. A local run (`python -m lamp_qa.server`) listens only on `127.0.0.1`. The hosted instance (`https://lampqa.atlantium.com`) is served through the Caddy HTTPS proxy and is intended for the internal network/VPN only — the application has no user authentication.
+Files are processed in memory and are not stored by the application; browser downloads follow the browser's normal download settings. A local run (`python -m lamp_qa.server`) listens only on `127.0.0.1`. The hosted instance (`https://lampqa.atlantium.com`) is served through a Caddy HTTPS proxy, but the application has no user authentication; access must be restricted by the proxy or network configuration. If the site works externally but a corporate computer reports `NXDOMAIN`, contact IT to configure internal DNS for the hostname.

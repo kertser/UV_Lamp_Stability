@@ -81,7 +81,7 @@ Use the existing reverse proxy for both sites. The app joins its Docker network 
    }
    ```
 
-   Ensure DNS resolves the domain to this server and choose TLS appropriate to the deployment. The example uses Caddy's automatic public certificate, which requires public DNS and externally reachable ACME challenge ports; for a private deployment use a corporate certificate or `tls internal` and distribute the issuing CA certificate to clients. `LAMPQA_DOMAIN` and `LAMPQA_TLS` in this repository's `.env` configure only the dedicated Caddy, not an existing proxy.
+   Ensure the DNS record points to this server's public origin address and choose TLS appropriate to the deployment. If Cloudflare proxying is enabled, public DNS lookups normally return Cloudflare addresses rather than the origin address; that is expected. The example uses Caddy's automatic public certificate, which requires public DNS and externally reachable ACME challenge ports; for a private deployment use a corporate certificate or `tls internal` and distribute the issuing CA certificate to clients. `LAMPQA_DOMAIN` and `LAMPQA_TLS` in this repository's `.env` configure only the dedicated Caddy, not an existing proxy.
 
 4. Validate and reload the existing proxy using its actual container name and configuration path, then check the service:
 
@@ -92,6 +92,8 @@ Use the existing reverse proxy for both sites. The app joins its Docker network 
    ```
 
    For an internal CA, configure client trust before using `curl`. For later app updates, pull the changes and repeat the two-file `up -d --build lamp-qa` command above. Manage the existing Caddy and its certificates separately.
+
+   If the site works externally but a computer on the corporate network gets `NXDOMAIN`, the internal DNS resolver may not know the public hostname (for example, because it serves its own `atlantium.com` zone). Ask IT to add/forward the hostname in internal DNS; changing the app's Docker configuration or Caddy routing will not fix an internal DNS lookup failure. Since the app has no login, do not expose it publicly unless access controls are configured on the active proxy (and, where appropriate, restrict direct origin access).
 
 ## Analyze files from the command line
 
